@@ -5,6 +5,7 @@ import com.darkenderpower.alienized.foundation.ui.elements.utils.IInteractable;
 import com.darkenderpower.alienized.foundation.ui.render.drawables.DrawableColor;
 import com.darkenderpower.alienized.foundation.ui.utils.Area;
 import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
+import com.darkenderpower.alienized.foundation.utils.MathUtils;
 
 import java.awt.*;
 
@@ -12,12 +13,20 @@ public class ListSlider
     extends AbstractElement<ListSlider>
     implements IInteractable {
 
-    private ScrollValue scrollValue;
-    private boolean vertical = true;
+    private final boolean vertical;
     private int size = 0;
+    private final ListElement listElement;
+
     private final Area sliderArea = new Area();
     private boolean dragged = false;
     private int mouseOffset = 0;
+
+    public ListSlider(boolean vertical, int size, ListElement listElement) {
+        this.vertical = vertical;
+        this.size = size;
+        this.listElement = listElement;
+        listElement.setListSlider(this);
+    }
 
     @Override
     protected void renderElement(Area renderArea) {
@@ -43,6 +52,10 @@ public class ListSlider
             }
 
             sliderArea.setY(a);
+
+            int b = (sliderArea.getY()) - getY();
+            listElement.getScrollValue().setScrollPercent(MathUtils.percentFromTwo(b, getHeight() - sliderArea.getHeight()));
+            listElement.updateElementsPos();
         }
     }
 
@@ -53,15 +66,16 @@ public class ListSlider
 
     @Override
     public boolean onMouseClickStart(int mouseButton) {
+        if(listElement.getScrollValue().canBeScrolled()) {
+            return false;
+        }
+
         if(isMouseOver() && mouseButton == 0) {
+            dragged = true;
+
             if(isSliderHovered()) {
-                dragged = true;
-                mouseOffset = mouseY - getY();
-            } else {
-            //TODO MAKE TELEPORTATION
-
+                mouseOffset = mouseY - sliderArea.getY();
             }
-
             return true;
         }
 
@@ -78,24 +92,14 @@ public class ListSlider
         return false;
     }
 
-    public ListSlider size(int size) {
+    //TODO RENAME
+    public void updatePer(int percent) {
+        sliderArea.setY((int) (getY() + (((double)(getHeight() - sliderArea.getHeight()) / 100) * percent)));
+    }
+
+    //TODO SHOULD UPDATE SCROLL
+    public void setSize(int size) {
         this.size = size;
-        return getThis();
-    }
-
-    public ListSlider vertical() {
-        vertical = true;
-        return getThis();
-    }
-
-    public ListSlider horizontal() {
-        vertical = false;
-        return getThis();
-    }
-
-    public ListSlider bindScrollValue(ScrollValue scrollValue) {
-        this.scrollValue = scrollValue;
-        return getThis();
     }
 
     private boolean isSliderHovered() {

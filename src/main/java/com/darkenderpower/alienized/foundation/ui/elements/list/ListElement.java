@@ -6,9 +6,8 @@ import com.darkenderpower.alienized.foundation.ui.elements.utils.IInteractable;
 import com.darkenderpower.alienized.foundation.ui.elements.utils.IParent;
 import com.darkenderpower.alienized.foundation.ui.utils.Area;
 import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
-import com.darkenderpower.alienized.foundation.ui.utils.GuiUtils;
-import org.lwjgl.opengl.GL11;
 
+import javax.annotation.Nullable;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,20 +18,20 @@ public class ListElement
 
     //TODO THIS
     private boolean vertical = true;
-
     private final List<ListEntry> entries = new ArrayList<>();
-
     private final ScrollValue scrollValue = new ScrollValue();
+    @Nullable
+    private ListSlider listSlider;
 
     @Override
     protected void renderElement(Area renderArea) {
-        GuiUtils.scissor(renderArea);
+        //GuiUtils.scissor(renderArea);
         entries.forEach(e -> e.getElement().render());
-        GL11.glDisable(GL11.GL_SCISSOR_TEST);
+        //GL11.glDisable(GL11.GL_SCISSOR_TEST);
 
         GuiRender.drawBorder(renderArea, 4, 0, Color.BLACK);
 
-        GuiRender.drawBorder(new Area(getX(), getY() - scrollValue.getValue(), getWidth(), getListHeight()), 1, 0, Color.RED);
+        GuiRender.drawBorder(new Area(getX(), getY() + getSc(), getWidth(), getListHeight()), 1, 0, Color.RED);
     }
 
     @Override
@@ -60,13 +59,16 @@ public class ListElement
 
     @Override
     public boolean onScroll(int scroll) {
-        if(scrollValue.getMaxValue() < 0) {
+        if(scrollValue.canBeScrolled()) {
             return false;
         }
 
         if(isMouseOver()) {
             scrollValue.onScroll(scroll);
             updateElementsPos();
+            if(listSlider != null) {
+                listSlider.updatePer(scrollValue.getScrollPercent());
+            }
 
             return true;
         }
@@ -102,14 +104,21 @@ public class ListElement
         scrollValue.updateMaxValue(v);
     }
 
-    private void updateElementsPos() {
-        int y = -scrollValue.getValue();
+    public void updateElementsPos() {
+        int y = getSc();
+//        System.out.println(getSc());
+//        System.out.println(getListHeight() - getHeight());
 
         for (ListEntry entry : entries) {
             AbstractElement<?> element = entry.getElement();
             element.bounds(0, y, getWidth(), entry.getSize());
             y += element.getHeight() + entry.getMargin();
         }
+    }
+
+    //TODO RENAME
+    private int getSc() {
+        return (int) -(((double)(getListHeight() - getHeight()) / 100) * scrollValue.getScrollPercent());
     }
 
     @Override
@@ -155,5 +164,14 @@ public class ListElement
 
     public ScrollValue getScrollValue() {
         return scrollValue;
+    }
+
+    @Nullable
+    public ListSlider getListSlider() {
+        return listSlider;
+    }
+
+    public void setListSlider(@Nullable ListSlider listSlider) {
+        this.listSlider = listSlider;
     }
 }

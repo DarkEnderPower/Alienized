@@ -51,11 +51,8 @@ public class TestingGui extends GuiScreen {
 
         sem.element(listElement);
 
-        listSlider = new ListSlider()
-            .vertical()
-            .bounds(350, 100, 10, 500)
-            .size(50)
-            .bindScrollValue(listElement.getScrollValue());
+        listSlider = new ListSlider(true, 50, listElement)
+            .bounds(350, 100, 10, 400);
 
 
         sem.element(listSlider);
