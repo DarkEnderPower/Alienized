@@ -33,7 +33,6 @@ public class ListSlider
         //bg
         renderDrawable(new DrawableColor(Color.BLACK));
 
-
         Color sliderColor = (isSliderHovered()) ? Color.WHITE : Color.RED;
         //slider
         GuiRender.drawRect(sliderArea.getX(), sliderArea.getY(), sliderArea.getWidth(), sliderArea.getHeight(), 0, sliderColor);
@@ -92,12 +91,31 @@ public class ListSlider
         return false;
     }
 
+    @Override
+    public boolean onScroll(int scroll) {
+        if(listElement.getScrollValue().canBeScrolled()) {
+            return false;
+        }
+
+        if(isMouseOver()) {
+            listElement.getScrollValue().onScroll(scroll);
+            listElement.updateElementsPos();
+            updatePercent(listElement.getScrollValue().getScrollPercent());
+
+
+            return true;
+        }
+
+        return false;
+    }
+
     //TODO RENAME
-    public void updatePer(int percent) {
+    public void updatePercent(int percent) {
         sliderArea.setY((int) (getY() + (((double)(getHeight() - sliderArea.getHeight()) / 100) * percent)));
     }
 
     //TODO SHOULD UPDATE SCROLL
+    //TODO PROBABLE REMOVE
     public void setSize(int size) {
         this.size = size;
     }

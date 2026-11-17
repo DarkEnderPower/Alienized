@@ -1,0 +1,10 @@
+# ================================= Items =================================
+# ================================= Blocks =================================
+
+
+
+# ================================= Configs =================================
+# Gui configs
+config.alienized.guiConfigs=Gui configs
+config.alienized.guiGeneral=General
+config.alienized.smoothSlider=Smooth slider

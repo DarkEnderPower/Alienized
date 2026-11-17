@@ -67,7 +67,7 @@ public class ListElement
             scrollValue.onScroll(scroll);
             updateElementsPos();
             if(listSlider != null) {
-                listSlider.updatePer(scrollValue.getScrollPercent());
+                listSlider.updatePercent(scrollValue.getScrollPercent());
             }
 
             return true;
