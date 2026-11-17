@@ -1,9 +1,8 @@
-package com.darkenderpower.alienized.foundation.ui.elements.sem;
+package com.darkenderpower.alienized.foundation.ui.sem;
 
 
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
-import com.darkenderpower.alienized.foundation.ui.elements.utils.ElementsUtils;
-import com.darkenderpower.alienized.foundation.ui.elements.utils.IInteractable;
+import com.darkenderpower.alienized.foundation.ui.utils.ElementsUtils;
 import com.darkenderpower.alienized.foundation.utils.ClientUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;

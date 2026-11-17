@@ -1,10 +1,9 @@
 package com.darkenderpower.alienized.foundation.ui.elements;
 
-import com.darkenderpower.alienized.foundation.ui.elements.utils.IPositioned;
+import com.darkenderpower.alienized.foundation.ui.utils.IPositioned;
 import com.darkenderpower.alienized.foundation.ui.render.drawables.IDrawable;
 import com.darkenderpower.alienized.foundation.ui.utils.Area;
 
-import javax.annotation.Nullable;
 import java.util.function.Consumer;
 
 public abstract class AbstractElement<E extends AbstractElement<E>>

@@ -1,6 +1,6 @@
-package com.darkenderpower.alienized.foundation.ui.elements.sem;
+package com.darkenderpower.alienized.foundation.ui.sem;
 
-import com.darkenderpower.alienized.foundation.ui.elements.utils.IInteractable;
+import com.darkenderpower.alienized.foundation.ui.utils.IInteractable;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;

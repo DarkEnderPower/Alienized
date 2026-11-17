@@ -1,4 +1,4 @@
-package com.darkenderpower.alienized.foundation.ui.elements.utils;
+package com.darkenderpower.alienized.foundation.ui.utils;
 
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
 

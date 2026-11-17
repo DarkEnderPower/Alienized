@@ -1,9 +1,9 @@
 package com.darkenderpower.alienized.foundation.ui.elements.list;
 
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
-import com.darkenderpower.alienized.foundation.ui.elements.utils.ElementsUtils;
-import com.darkenderpower.alienized.foundation.ui.elements.utils.IInteractable;
-import com.darkenderpower.alienized.foundation.ui.elements.utils.IParent;
+import com.darkenderpower.alienized.foundation.ui.utils.ElementsUtils;
+import com.darkenderpower.alienized.foundation.ui.utils.IInteractable;
+import com.darkenderpower.alienized.foundation.ui.utils.IParent;
 import com.darkenderpower.alienized.foundation.ui.utils.Area;
 import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
 
@@ -17,11 +17,15 @@ public class ListElement
     implements IInteractable, IParent {
 
     //TODO THIS
-    private boolean vertical = true;
+    private final boolean vertical;
     private final List<ListEntry> entries = new ArrayList<>();
     private final ScrollValue scrollValue = new ScrollValue();
     @Nullable
     private ListSlider listSlider;
+
+    public ListElement(boolean vertical) {
+        this.vertical = vertical;
+    }
 
     @Override
     protected void renderElement(Area renderArea) {
@@ -74,16 +78,6 @@ public class ListElement
         }
 
         return false;
-    }
-
-    public ListElement vertical() {
-        vertical = true;
-        return getThis();
-    }
-
-    public ListElement horizontal() {
-        vertical = false;
-        return getThis();
     }
 
     public ListElement entry(AbstractElement<?> element, int margin, int height) {

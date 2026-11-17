@@ -1,7 +1,7 @@
 package com.darkenderpower.alienized.foundation.ui.elements.list;
 
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
-import com.darkenderpower.alienized.foundation.ui.elements.utils.IInteractable;
+import com.darkenderpower.alienized.foundation.ui.utils.IInteractable;
 import com.darkenderpower.alienized.foundation.ui.render.drawables.DrawableColor;
 import com.darkenderpower.alienized.foundation.ui.utils.Area;
 import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
@@ -109,15 +109,8 @@ public class ListSlider
         return false;
     }
 
-    //TODO RENAME
     public void updatePercent(int percent) {
         sliderArea.setY((int) (getY() + (((double)(getHeight() - sliderArea.getHeight()) / 100) * percent)));
-    }
-
-    //TODO SHOULD UPDATE SCROLL
-    //TODO PROBABLE REMOVE
-    public void setSize(int size) {
-        this.size = size;
     }
 
     private boolean isSliderHovered() {
