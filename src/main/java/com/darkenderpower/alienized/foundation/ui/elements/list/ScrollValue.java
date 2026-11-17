@@ -1,5 +1,6 @@
 package com.darkenderpower.alienized.foundation.ui.elements.list;
 
+import com.darkenderpower.alienized.AlienizedConfig;
 import com.darkenderpower.alienized.foundation.utils.MathUtils;
 
 public class ScrollValue {
@@ -16,10 +17,17 @@ public class ScrollValue {
     }
 
     public void onScroll(int scroll) {
+        int a = 0;
         if(scroll < 0) {
-            value -= 20;
+            a -= 20;
         } else {
-            value += 20;
+            a += 20;
+        }
+
+        if(AlienizedConfig.guiConfigs.generalGuiConfigs.inverseScrolling) {
+            value -= a;
+        } else {
+            value += a;
         }
 
         if(value < 0) {

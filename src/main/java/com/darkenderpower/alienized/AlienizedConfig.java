@@ -21,6 +21,9 @@ public class AlienizedConfig {
         @Config.LangKey("config.alienized.smoothSlider")
         public boolean smoothSlider = true;
 
+        @Config.LangKey("config.alienized.inverseScrolling")
+        public boolean inverseScrolling = true;
+
     }
 
 }

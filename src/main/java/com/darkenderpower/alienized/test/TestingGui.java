@@ -1,5 +1,6 @@
 package com.darkenderpower.alienized.test;
 
+import com.darkenderpower.alienized.AlienizedConfig;
 import com.darkenderpower.alienized.AllColors;
 import com.darkenderpower.alienized.foundation.ui.elements.buttons.SimpleButton;
 import com.darkenderpower.alienized.foundation.ui.elements.buttons.StateButton;
@@ -25,6 +26,8 @@ public class TestingGui extends GuiScreen {
 
     @Override
     public void initGui() {
+        System.out.println(AlienizedConfig.guiConfigs.generalGuiConfigs.inverseScrolling);
+
         int windowWidth = mc.displayWidth;
         int windowHeight = mc.displayHeight;
 
