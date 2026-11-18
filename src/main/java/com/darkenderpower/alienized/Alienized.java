@@ -6,6 +6,7 @@
 package com.darkenderpower.alienized;
 
 import com.darkenderpower.alienized.foundation.proxy.CommonProxy;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
@@ -41,6 +42,10 @@ public class Alienized {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
         proxy.postInit(event);
+    }
+
+    public static ResourceLocation asLocation(String name) {
+        return new ResourceLocation("@{MOD_ID}", name);
     }
 
 }
