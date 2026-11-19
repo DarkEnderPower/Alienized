@@ -5,6 +5,7 @@
 
 package com.darkenderpower.alienized;
 
+import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
 import com.darkenderpower.alienized.foundation.proxy.CommonProxy;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.SidedProxy;
@@ -19,6 +20,9 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 @Mod(modid = "@{MOD_ID}", name = "@{MOD_NAME}", version = "@{MOD_VERSION}")
 public class Alienized {
 
+    @Deprecated
+    public static final boolean debug = true;
+
     @Mod.Instance("@{MOD_ID}")
     public static Alienized INSTANCE;
 
@@ -30,9 +34,9 @@ public class Alienized {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        PacketHandler.init();
         proxy.preInit(event);
     }
-
 
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
