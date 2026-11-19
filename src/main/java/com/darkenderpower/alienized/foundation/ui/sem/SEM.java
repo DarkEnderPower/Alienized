@@ -1,6 +1,5 @@
 package com.darkenderpower.alienized.foundation.ui.sem;
 
-
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
 import com.darkenderpower.alienized.foundation.ui.utils.ElementsUtils;
 import com.darkenderpower.alienized.foundation.utils.ClientUtils;
@@ -13,22 +12,14 @@ import org.lwjgl.input.Mouse;
 import java.util.ArrayList;
 import java.util.List;
 
-//Screen element manager
+//Screen elements manager
 public class SEM {
 
     private final InputHandler inputHandler = new InputHandler();
 
-    private final List<AbstractElement<?>> elements = new ArrayList<>();
+    private final List<RenderPanel> panels = new ArrayList<>();
 
     private boolean normalScaling = true;
-
-    public void element(AbstractElement<?> e) {
-        elements.add(e);
-    }
-
-    public void elements(List<AbstractElement<?>> list) {
-        elements.addAll(list);
-    }
 
     public void render() {
         Minecraft mc = Minecraft.getMinecraft();
@@ -39,26 +30,32 @@ public class SEM {
         ScaledResolution sr = new ScaledResolution(mc);
         int scale = sr.getScaleFactor();
 
-        elements.forEach(e -> e.update(mouseX * scale, mouseY * scale));
-
         GlStateManager.pushMatrix();
-        if(normalScaling) {
-            GlStateManager.scale((float) 1 / scale, (float) 1 / scale, (float) 1 / scale);
-        }
 
-        elements.forEach(AbstractElement::render);
+        GlStateManager.scale((float) 1 / scale, (float) 1 / scale, (float) 1 / scale);
+
+        panels.forEach(p -> p.update(mouseX * scale, mouseY * scale));
+        panels.forEach(AbstractElement::render);
 
         GlStateManager.popMatrix();
+    }
 
+    public RenderPanel panel() {
+        RenderPanel panel = new RenderPanel(this);
+        panels.add(panel);
+        return panel;
+    }
 
+    public InputHandler getInputHandler() {
+        return inputHandler;
     }
 
     public void handleMouseInput() {
-        inputHandler.handleMouseInput(ElementsUtils.getInteractable(elements));
+        panels.forEach(RenderPanel::handleMouseInput);
     }
 
     public void handleKeyboardInput() {
-        inputHandler.handleKeyboardInput(ElementsUtils.getInteractable(elements));
+        panels.forEach(RenderPanel::handleKeyboardInput);
     }
 
     public void setNormalScaling(boolean normalScaling) {
@@ -66,6 +63,6 @@ public class SEM {
     }
 
     public void clearElements() {
-        elements.clear();
+        panels.forEach(RenderPanel::clearElements);
     }
 }

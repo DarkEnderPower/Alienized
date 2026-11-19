@@ -1,11 +1,13 @@
 package com.darkenderpower.alienized.foundation.ui.utils;
 
 import com.darkenderpower.alienized.AllColors;
+import com.darkenderpower.alienized.foundation.utils.ClientUtils;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
@@ -13,6 +15,30 @@ import java.awt.*;
 
 @SideOnly(Side.CLIENT)
 public class GuiRender {
+
+    public static void drawModalRectWithCustomSizedTexture(Area area, ResourceLocation rc) {
+        float f = 1.0F / area.getWidth();
+        float f1 = 1.0F / area.getHeight();
+
+        //TODO NOT HERE
+        GlStateManager.color(1, 1, 1, 1);
+        ClientUtils.getMc().getTextureManager().bindTexture(rc);
+
+        Tessellator tessellator = Tessellator.getInstance();
+        BufferBuilder bufferbuilder = tessellator.getBuffer();
+        bufferbuilder.begin(7, DefaultVertexFormats.POSITION_TEX);
+
+        bufferbuilder.pos(area.getX(), area.getY() + area.getHeight(), 0)
+            .tex(0, area.getHeight() * f1).endVertex();
+        bufferbuilder.pos(area.getX() + area.getWidth(), area.getY() + area.getHeight(), 0)
+            .tex(area.getWidth() * f, area.getHeight() * f1).endVertex();
+        bufferbuilder.pos(area.getX() + area.getWidth(), area.getY(), 0)
+            .tex(area.getWidth() * f, 0).endVertex();
+        bufferbuilder.pos(area.getX(), area.getY(), 0)
+            .tex(0, 0).endVertex();
+
+        tessellator.draw();
+    }
 
     public static void drawModGuiBackground(GuiScreen guiScreen) {
         drawModGuiBackground(guiScreen, AllColors.TINT);
@@ -37,7 +63,6 @@ public class GuiRender {
         drawRect(area.getX() + area.getWidth(), area.getY(), thickness, area.getHeight(), z, c);
     }
 
-
     public static void drawRect(int x, int y, int w, int h, int z, Color c) {
         int color = c.getRGB();
         float r = (float)(color >> 24 & 255) / 255.0F;
@@ -57,7 +82,6 @@ public class GuiRender {
         GlStateManager.enableTexture2D();
         GlStateManager.disableBlend();
     }
-
 
     public static void buildCubeBox(BufferBuilder bufferBuilder, int x, int y, int w, int h, int z) {
         bufferBuilder.begin(7, DefaultVertexFormats.POSITION);

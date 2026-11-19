@@ -1,5 +1,6 @@
 package com.darkenderpower.alienized.test;
 
+import com.darkenderpower.alienized.Alienized;
 import com.darkenderpower.alienized.AlienizedConfig;
 import com.darkenderpower.alienized.AllColors;
 import com.darkenderpower.alienized.foundation.ui.elements.buttons.SimpleButton;
@@ -7,8 +8,12 @@ import com.darkenderpower.alienized.foundation.ui.elements.buttons.StateButton;
 import com.darkenderpower.alienized.foundation.ui.elements.list.ListElement;
 import com.darkenderpower.alienized.foundation.ui.elements.list.ListSlider;
 import com.darkenderpower.alienized.foundation.ui.render.drawables.DrawableColor;
+import com.darkenderpower.alienized.foundation.ui.sem.RenderPanel;
 import com.darkenderpower.alienized.foundation.ui.sem.SEM;
+import com.darkenderpower.alienized.foundation.ui.utils.Area;
+import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
@@ -32,8 +37,9 @@ public class TestingGui extends GuiScreen {
         int windowHeight = mc.displayHeight;
 
         sem.clearElements();
+        RenderPanel panel = sem.panel();
 
-        sem.element(button = new StateButton()
+        panel.element(button = new StateButton()
             .inactiveDrawable(new DrawableColor(Color.BLACK))
             .state(new StateButton.State(new DrawableColor(Color.CYAN), () -> {}))
             .state(new StateButton.State(new DrawableColor(Color.RED), () -> {}))
@@ -56,13 +62,13 @@ public class TestingGui extends GuiScreen {
         listElement.entry(new SimpleButton().drawable(new DrawableColor(Color.YELLOW)), 5, 50);
         listElement.entry(new SimpleButton().drawable(new DrawableColor(Color.WHITE)), 5, 50);
 
-        sem.element(listElement);
+        panel.element(listElement);
 
         listSlider = new ListSlider(true, 50, listElement)
             .bounds(350, 100, 10, 400);
 
 
-        sem.element(listSlider);
+        panel.element(listSlider);
 
     }
 
@@ -80,6 +86,8 @@ public class TestingGui extends GuiScreen {
             .setStyle(new Style().setColor(TextFormatting.RED).setItalic(true)));
 
         drawString(fontRenderer, parent.getFormattedText(), 10, 10, -1);
+
+
     }
 
     @Override
