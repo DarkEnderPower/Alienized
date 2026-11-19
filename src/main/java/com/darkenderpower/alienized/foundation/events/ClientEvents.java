@@ -1,6 +1,8 @@
 package com.darkenderpower.alienized.foundation.events;
 
+import com.darkenderpower.alienized.AllBlocks;
 import com.darkenderpower.alienized.AllItems;
+import net.minecraft.block.Block;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraftforge.client.event.ModelRegistryEvent;
@@ -19,6 +21,15 @@ public class ClientEvents {
                 item,
                 0,
                 new ModelResourceLocation(item.getRegistryName(),
+                    "inventory"
+                ));
+        }
+
+        for(Block block : AllBlocks.BLOCKS) {
+            ModelLoader.setCustomModelResourceLocation(
+                Item.getItemFromBlock(block),
+                0,
+                new ModelResourceLocation(block.getRegistryName(),
                     "inventory"
                 ));
         }

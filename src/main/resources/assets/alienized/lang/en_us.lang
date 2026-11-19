@@ -5,6 +5,7 @@ itemGroup.alienized_tab=Alienized
 item.alienized:item_alien_mirror.name=Alien Mirror
 
 # ================================= Blocks ================================= #
+tile.alienized:block_abba.name=Abba Block
 
 # ================================= Configs ================================= #
 # Gui configs

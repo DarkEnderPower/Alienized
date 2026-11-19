@@ -47,5 +47,4 @@ public class Alienized {
     public static ResourceLocation asLocation(String name) {
         return new ResourceLocation("@{MOD_ID}", name);
     }
-
 }
