@@ -1,12 +1,10 @@
 package com.darkenderpower.alienized.foundation.ui.sem;
 
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
-import com.darkenderpower.alienized.foundation.ui.utils.ElementsUtils;
+import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
 import com.darkenderpower.alienized.foundation.utils.ClientUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.gui.ScaledResolution;
-import net.minecraft.client.renderer.GlStateManager;
 import org.lwjgl.input.Mouse;
 
 import java.util.ArrayList;
@@ -27,17 +25,12 @@ public class SEM {
         int mouseX = Mouse.getEventX() * guiScreen.width / mc.displayWidth;
         int mouseY = guiScreen.height - Mouse.getEventY() * guiScreen.height / mc.displayHeight - 1;
 
-        ScaledResolution sr = new ScaledResolution(mc);
-        int scale = sr.getScaleFactor();
-
-        GlStateManager.pushMatrix();
-
-        GlStateManager.scale((float) 1 / scale, (float) 1 / scale, (float) 1 / scale);
+        int scale = mc.gameSettings.guiScale;
 
         panels.forEach(p -> p.update(mouseX * scale, mouseY * scale));
-        panels.forEach(AbstractElement::render);
 
-        GlStateManager.popMatrix();
+        GuiRender.renderWithoutScale(() -> panels.forEach(AbstractElement::render));
+
     }
 
     public RenderPanel panel() {

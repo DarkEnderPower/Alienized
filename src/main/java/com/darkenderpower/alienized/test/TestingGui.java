@@ -1,7 +1,5 @@
 package com.darkenderpower.alienized.test;
 
-import com.darkenderpower.alienized.Alienized;
-import com.darkenderpower.alienized.AlienizedConfig;
 import com.darkenderpower.alienized.AllColors;
 import com.darkenderpower.alienized.foundation.ui.elements.buttons.SimpleButton;
 import com.darkenderpower.alienized.foundation.ui.elements.buttons.StateButton;
@@ -10,16 +8,15 @@ import com.darkenderpower.alienized.foundation.ui.elements.list.ListSlider;
 import com.darkenderpower.alienized.foundation.ui.render.drawables.DrawableColor;
 import com.darkenderpower.alienized.foundation.ui.sem.RenderPanel;
 import com.darkenderpower.alienized.foundation.ui.sem.SEM;
-import com.darkenderpower.alienized.foundation.ui.utils.Area;
-import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
+import com.darkenderpower.alienized.widgetsTest.TimedClient;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 
 import java.awt.*;
 import java.io.IOException;
+
 
 public class TestingGui extends GuiScreen {
 
@@ -31,8 +28,6 @@ public class TestingGui extends GuiScreen {
 
     @Override
     public void initGui() {
-        System.out.println(AlienizedConfig.guiConfigs.generalGuiConfigs.inverseScrolling);
-
         int windowWidth = mc.displayWidth;
         int windowHeight = mc.displayHeight;
 
@@ -70,6 +65,9 @@ public class TestingGui extends GuiScreen {
 
         panel.element(listSlider);
 
+
+        panel.element(new SimpleButton().drawable(new DrawableColor(Color.CYAN)).onClick(TimedClient::testNewWidget).bounds(300, 50, 40, 40));
+
     }
 
     @Override
@@ -101,4 +99,10 @@ public class TestingGui extends GuiScreen {
         super.handleKeyboardInput();
         sem.handleKeyboardInput();
     }
+
+    @Override
+    public boolean doesGuiPauseGame() {
+        return false;
+    }
+
 }

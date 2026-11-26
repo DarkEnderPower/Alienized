@@ -11,7 +11,7 @@ public class ItemBuilder {
     private final ResourceLocation rc;
     private final Item item;
 
-    private CreativeTabs creativeTab = AllCreativeTabs.ALIENIZED_TAB;
+    private CreativeTabs creativeTab;
     private int maxStackSize = 64;
     private int maxDamage;
 
@@ -43,7 +43,9 @@ public class ItemBuilder {
         item.setMaxStackSize(maxStackSize);
         item.setMaxDamage(maxDamage);
 
-        AllItems.ITEMS.add(item);
+        if(creativeTab != null) {
+            AllItems.ITEMS.add(item);
+        }
 
         return item;
     }

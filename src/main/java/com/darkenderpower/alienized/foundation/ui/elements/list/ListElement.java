@@ -100,8 +100,6 @@ public class ListElement
 
     public void updateElementsPos() {
         int y = getSc();
-//        System.out.println(getSc());
-//        System.out.println(getListHeight() - getHeight());
 
         for (ListEntry entry : entries) {
             AbstractElement<?> element = entry.getElement();

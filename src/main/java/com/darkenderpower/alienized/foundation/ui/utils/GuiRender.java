@@ -16,6 +16,14 @@ import java.awt.*;
 @SideOnly(Side.CLIENT)
 public class GuiRender {
 
+    public static void renderWithoutScale(Runnable render) {
+        int scale = ClientUtils.getMc().gameSettings.guiScale;
+        GlStateManager.pushMatrix();
+        GlStateManager.scale((float) 1 / scale, (float) 1 / scale, (float) 1 / scale);
+        render.run();
+        GlStateManager.popMatrix();
+    }
+
     public static void drawModalRectWithCustomSizedTexture(Area area, ResourceLocation rc) {
         float f = 1.0F / area.getWidth();
         float f1 = 1.0F / area.getHeight();
@@ -40,12 +48,12 @@ public class GuiRender {
         tessellator.draw();
     }
 
-    public static void drawModGuiBackground(GuiScreen guiScreen) {
-        drawModGuiBackground(guiScreen, AllColors.TINT);
+    public static void drawModGuiBackground(Area area, GuiScreen guiScreen) {
+        drawModGuiBackground(area, guiScreen, AllColors.TINT);
     }
 
-    public static void drawModGuiBackground(GuiScreen guiScreen, Color c) {
-        drawRect(0, 0, guiScreen.width, guiScreen.height, 0, c);
+    public static void drawModGuiBackground(Area area, GuiScreen guiScreen , Color c) {
+        drawRect(0, 0, area.getWidth(), area.getHeight(), 0, c);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(new net.minecraftforge.client.event.GuiScreenEvent.BackgroundDrawnEvent(guiScreen));
     }
 

@@ -7,8 +7,8 @@ public class ScrollValue {
 
     public static final boolean smoothScroll = true;
 
-    private int value = 0;
-    private int maxValue = 0;
+    private int scroll = 0;
+    private int maxScroll = 0;
     private int scrollPercent = 0;
 
     //TODO MAKE SMOOTH SCROLLING, ALSO CONFIG ENTRY FOR THIS
@@ -25,24 +25,24 @@ public class ScrollValue {
         }
 
         if(AlienizedConfig.guiConfigs.generalGuiConfigs.inverseScrolling) {
-            value -= a;
+            this.scroll -= a;
         } else {
-            value += a;
+            this.scroll += a;
         }
 
-        if(value < 0) {
-            value = 0;
+        if(this.scroll < 0) {
+            this.scroll = 0;
         }
 
-        if(value > maxValue) {
-            value = maxValue;
+        if(this.scroll > maxScroll) {
+            this.scroll = maxScroll;
         }
 
-        scrollPercent = MathUtils.percentFromTwo(value, maxValue);
+        scrollPercent = MathUtils.percentFromTwo(this.scroll, maxScroll);
     }
 
     public boolean canBeScrolled() {
-        return maxValue < 0;
+        return maxScroll < 0;
     }
 
     public void setScrollPercent(int scrollPercent) {
@@ -54,14 +54,14 @@ public class ScrollValue {
     }
 
     public void updateMaxValue(int maxValue) {
-        this.maxValue = maxValue;
+        this.maxScroll = maxValue;
     }
 
-    public int getValue() {
-        return value;
+    public int getScroll() {
+        return scroll;
     }
 
-    public int getMaxValue() {
-        return maxValue;
+    public int getMaxScroll() {
+        return maxScroll;
     }
 }

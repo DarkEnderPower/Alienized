@@ -7,10 +7,13 @@ package com.darkenderpower.alienized;
 
 import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
 import com.darkenderpower.alienized.foundation.proxy.CommonProxy;
+import com.darkenderpower.alienized.widgetsTest.WidgetRegister;
+import com.darkenderpower.alienized.widgetsTest.widgetData.DataRegister;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartedEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -22,6 +25,8 @@ public class Alienized {
 
     @Deprecated
     public static final boolean debug = true;
+
+    public static final Logger LOGGER = LogManager.getLogger("@{MOD_ID}");
 
     @Mod.Instance("@{MOD_ID}")
     public static Alienized INSTANCE;
@@ -35,6 +40,8 @@ public class Alienized {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         PacketHandler.init();
+        WidgetRegister.init();
+        DataRegister.init();
         proxy.preInit(event);
     }
 
@@ -48,7 +55,16 @@ public class Alienized {
         proxy.postInit(event);
     }
 
+    @Mod.EventHandler
+    public void onServerStarted(FMLServerStartedEvent event) {
+        Internal.initCommon();
+    }
+
     public static ResourceLocation asLocation(String name) {
         return new ResourceLocation("@{MOD_ID}", name);
+    }
+
+    public static String asName(String name) {
+        return "@{MOD_ID}" + ":" + name;
     }
 }
