@@ -1,5 +1,7 @@
 package com.darkenderpower.alienized.widgetsTest.widgetData;
 
+import com.darkenderpower.alienized.foundation.utils.RegisterEntry;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -9,6 +11,8 @@ import java.util.Map;
 public class DataRegister {
 
     private static final Map<String, IData<?>> dataTypes = new HashMap<>();
+
+    private static final List<RegisterEntry<String, IData<?>>> dataTypes = new ArrayList<>();
 
     private static final List<IData<?>> dataToRegister = new ArrayList<>();
 
