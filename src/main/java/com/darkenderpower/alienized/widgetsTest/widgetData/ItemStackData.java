@@ -8,23 +8,14 @@ import net.minecraft.nbt.NBTTagCompound;
 public class ItemStackData
     extends AbstractData<ItemStack> {
 
-    private ItemStack itemStackData = ItemStack.EMPTY;
-
-    public ItemStackData() {
-    }
-
-    public ItemStackData(ItemStack itemStackData) {
-        this.itemStackData = itemStackData;
-    }
-
     @Override
     public void setData(ItemStack stack) {
-        itemStackData = stack.copy();
+        data = stack.copy();
     }
 
     @Override
     public boolean compare(ItemStack other) {
-        return ItemStack.areItemStacksEqualUsingNBTShareTag(itemStackData, other);
+        return ItemStack.areItemStacksEqualUsingNBTShareTag(data, other);
     }
 
     @Override
@@ -35,7 +26,7 @@ public class ItemStackData
     @Override
     public NBTTagCompound serializeNBT() {
         NBTTagCompound stackNbt = new NBTTagCompound();
-        itemStackData.writeToNBT(stackNbt);
+        data.writeToNBT(stackNbt);
         NBTTagCompound nbt = new NBTTagCompound();
         nbt.setTag("itemStackData", stackNbt);
         return nbt;
@@ -43,7 +34,7 @@ public class ItemStackData
 
     @Override
     public void deserializeNBT(NBTTagCompound nbt) {
-        itemStackData = new ItemStack((NBTTagCompound) nbt.getTag("itemStackData"));
+        data = new ItemStack((NBTTagCompound) nbt.getTag("itemStackData"));
     }
 
 }

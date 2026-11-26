@@ -7,13 +7,6 @@ import net.minecraft.nbt.NBTTagCompound;
 public class LongData
     extends AbstractData<Long> {
 
-    public LongData() {
-    }
-
-    public LongData(long data) {
-        this.data = data;
-    }
-
     @Override
     public String getUniqueId() {
         return Alienized.asName("longData");

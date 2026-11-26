@@ -7,15 +7,6 @@ import net.minecraft.nbt.NBTTagCompound;
 public class StringData
     extends AbstractData<String> {
 
-    private String stringData = "";
-
-    public StringData() {
-    }
-
-    public StringData(String stringData) {
-        this.stringData = stringData;
-    }
-
     @Override
     public String getUniqueId() {
         return Alienized.asName("stringData");
@@ -24,13 +15,13 @@ public class StringData
     @Override
     public NBTTagCompound serializeNBT() {
         NBTTagCompound nbt = new NBTTagCompound();
-        nbt.setString("stringData", stringData);
+        nbt.setString("stringData", data);
         return nbt;
     }
 
     @Override
     public void deserializeNBT(NBTTagCompound nbt) {
-        stringData = nbt.getString("stringData");
+        data = nbt.getString("stringData");
     }
 
 }

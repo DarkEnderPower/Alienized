@@ -6,13 +6,6 @@ import net.minecraft.nbt.NBTTagCompound;
 public class DoubleData
     extends AbstractData<Double> {
 
-    public DoubleData() {
-    }
-
-    public DoubleData(double data) {
-        this.data = data;
-    }
-
     @Override
     public String getUniqueId() {
         return Alienized.asName("doubleData");

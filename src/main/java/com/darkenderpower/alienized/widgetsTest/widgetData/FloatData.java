@@ -6,13 +6,6 @@ import net.minecraft.nbt.NBTTagCompound;
 public class FloatData
     extends AbstractData<Float> {
 
-    public FloatData() {
-    }
-
-    public FloatData(float data) {
-        this.data = data;
-    }
-
     @Override
     public String getUniqueId() {
         return Alienized.asName("floatData");

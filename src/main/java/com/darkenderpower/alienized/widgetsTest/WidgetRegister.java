@@ -4,6 +4,7 @@ import com.darkenderpower.alienized.Alienized;
 import com.darkenderpower.alienized.widgetsTest.widgetData.IData;
 import com.darkenderpower.alienized.widgetsTest.widgetData.IntData;
 import com.darkenderpower.alienized.widgetsTest.widgetData.StringData;
+import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -16,35 +17,28 @@ public class WidgetRegister {
     private static final Map<String, WidgetRegistryEntry<?>> widgetRegistryEntries = new HashMap<>();
 
     public static void init() {
-        Map<String, IData<?>> dataList = new HashMap<>();
-        dataList.put("aboba", new StringData("ABBA"));
-        dataList.put("aboba2", new IntData(34512));
-
-        register(Alienized.asName("widgetTest"),
+        register(
+            Alienized.asName("widgetTest"),
             WidgetTest::new,
             List.of("Test Widget"),
             Map.of(),
-            dataList);
+            new WidgetData()
+                .stringData("aboba", "ABBA")
+                .intData("aboba2", 34512)
+        );
     }
 
     public static WidgetRegistryEntry<?> getById(String registryId) {
         return widgetRegistryEntries.get(registryId);
     }
 
-    /**
-     *
-     * @param registryId Unique id to register widget, ideal would be - mod id + name
-     * @param widget Widget supplier
-     * @param description Description what will be shown when creating widget
-     * @param fields Fields for initial data what widget might need, shown when creating widget
-     * @param dataList List of data for widget, will be saved on disk
-     */
     public static <W extends WidgetBase<W>> void  register(
         String registryId,
         Supplier<W> widget,
         List<String> description,
+        //TODO
         Map<String, ValueField> fields,
-        Map<String, IData<?>> dataList) {
-        widgetRegistryEntries.put(registryId, new WidgetRegistryEntry<>(widget, description, fields, dataList));
+        WidgetData widgetData) {
+        widgetRegistryEntries.put(registryId, new WidgetRegistryEntry<>(widget, description, fields, widgetData));
     }
 }

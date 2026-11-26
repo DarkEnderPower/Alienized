@@ -7,13 +7,6 @@ import net.minecraft.nbt.NBTTagCompound;
 public class IntData
     extends AbstractData<Integer> {
 
-    public IntData() {
-    }
-
-    public IntData(int data) {
-        this.data = data;
-    }
-
     @Override
     public String getUniqueId() {
         return Alienized.asName("intData");

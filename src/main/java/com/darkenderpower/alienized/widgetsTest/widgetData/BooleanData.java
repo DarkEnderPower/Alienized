@@ -7,15 +7,6 @@ import net.minecraft.nbt.NBTTagCompound;
 public class BooleanData
     extends AbstractData<Boolean> {
 
-    private boolean booleanData = true;
-
-    public BooleanData() {
-    }
-
-    public BooleanData(boolean booleanData) {
-        this.booleanData = booleanData;
-    }
-
     @Override
     public String getUniqueId() {
         return Alienized.asName("booleanData");
@@ -24,13 +15,13 @@ public class BooleanData
     @Override
     public NBTTagCompound serializeNBT() {
         NBTTagCompound nbt = new NBTTagCompound();
-        nbt.setBoolean("booleanData", booleanData);
+        nbt.setBoolean("booleanData", data);
         return nbt;
     }
 
     @Override
     public void deserializeNBT(NBTTagCompound nbt) {
-        booleanData = nbt.getBoolean("booleanData");
+        data = nbt.getBoolean("booleanData");
     }
 
 }

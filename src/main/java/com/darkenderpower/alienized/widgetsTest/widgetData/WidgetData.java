@@ -8,6 +8,7 @@ import net.minecraftforge.common.util.INBTSerializable;
 
 import javax.annotation.Nullable;
 import java.util.*;
+import java.util.function.Supplier;
 
 
 public class WidgetData implements INBTSerializable<NBTTagCompound> {
@@ -31,6 +32,86 @@ public class WidgetData implements INBTSerializable<NBTTagCompound> {
 
     public Map<String, IData<?>> getAllData() {
         return dataList;
+    }
+
+    public WidgetData intData(String name) {
+        newEmptyData(name, IntData::new);
+        return this;
+    }
+
+    public WidgetData intData(String name, int data) {
+        newData(name, IntData::new, data);
+        return this;
+    }
+
+    public WidgetData longData(String name, long data) {
+        newData(name, LongData::new, data);
+        return this;
+    }
+
+    public WidgetData longData(String name) {
+        newEmptyData(name, LongData::new);
+        return this;
+    }
+
+    public WidgetData booleanData(String name, boolean data) {
+        newData(name, BooleanData::new, data);
+        return this;
+    }
+
+    public WidgetData booleanData(String name) {
+        newEmptyData(name, BooleanData::new);
+        return this;
+    }
+
+    public WidgetData floatData(String name, float data) {
+        newData(name, FloatData::new, data);
+        return this;
+    }
+
+    public WidgetData floatData(String name) {
+        newEmptyData(name, FloatData::new);
+        return this;
+    }
+
+    public WidgetData doubleData(String name, double data) {
+        newData(name, DoubleData::new, data);
+        return this;
+    }
+
+    public WidgetData doubleData(String name) {
+        newEmptyData(name, DoubleData::new);
+        return this;
+    }
+
+    public WidgetData stringData(String name, String data) {
+        newData(name, StringData::new, data);
+        return this;
+    }
+
+    public WidgetData stringData(String name) {
+        newEmptyData(name, StringData::new);
+        return this;
+    }
+
+    public WidgetData itemStackData(String name, ItemStack data) {
+        newData(name, ItemStackData::new, data);
+        return this;
+    }
+
+    public WidgetData itemStackData(String name) {
+        newEmptyData(name, ItemStackData::new);
+        return this;
+    }
+
+    private <D> void newData(String name, Supplier<IData<D>> supplier, D data) {
+        IData<D> newData = supplier.get();
+        newData.setData(data);
+        data(name, newData);
+    }
+
+    private void newEmptyData(String name, Supplier<IData<?>> supplier) {
+        data(name, supplier.get());
     }
 
     public int getIntData(String name) {

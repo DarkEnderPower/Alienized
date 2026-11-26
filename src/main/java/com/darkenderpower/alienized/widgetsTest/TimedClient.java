@@ -17,17 +17,14 @@ public class TimedClient {
     public static void newWidget(WidgetRegistryEntry<?> widgetRegistryEntry, Area area) {
         UUID uuid = UUID.randomUUID();
 
-        WidgetData widgetData = new WidgetData();
-        widgetData.data(widgetRegistryEntry.dataList());
-
-        widgetData.data(Alienized.asName("x"), new IntData(area.getX()));
-        widgetData.data(Alienized.asName("y"), new IntData(area.getY()));
-        widgetData.data(Alienized.asName("width"), new IntData(area.getWidth()));
-        widgetData.data(Alienized.asName("height"), new IntData(area.getHeight()));
+        widgetRegistryEntry.widgetData()
+            .intData("x", area.getX())
+            .intData("y", area.getY())
+            .intData("width", area.getWidth())
+            .intData("height", area.getHeight());
 
         PacketHandler.INSTANCE.sendToServer(
-            new NewWidgetPacket(uuid.toString(), Alienized.asName("widgetTest"), widgetData));
+            new NewWidgetPacket(uuid.toString(), Alienized.asName("widgetTest"), widgetRegistryEntry.widgetData()));
     }
-
 
 }
