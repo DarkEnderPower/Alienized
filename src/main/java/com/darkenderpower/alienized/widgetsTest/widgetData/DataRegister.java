@@ -12,8 +12,6 @@ public class DataRegister {
 
     private static final Map<String, IData<?>> dataTypes = new HashMap<>();
 
-    private static final List<RegisterEntry<String, IData<?>>> dataTypes = new ArrayList<>();
-
     private static final List<IData<?>> dataToRegister = new ArrayList<>();
 
     public static void init() {

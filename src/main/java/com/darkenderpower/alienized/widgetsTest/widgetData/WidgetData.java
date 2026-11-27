@@ -11,7 +11,8 @@ import java.util.*;
 import java.util.function.Supplier;
 
 
-public class WidgetData implements INBTSerializable<NBTTagCompound> {
+public class WidgetData
+    implements INBTSerializable<NBTTagCompound> {
 
     private final Map<String, IData<?>> dataList = new HashMap<>();
 
