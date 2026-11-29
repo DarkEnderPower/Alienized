@@ -6,6 +6,7 @@ import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 
 import java.util.Map;
 
+
 public abstract class WidgetBase <W extends WidgetBase<W>>
     extends AbstractElement<W>
     implements IListener {
@@ -58,11 +59,6 @@ public abstract class WidgetBase <W extends WidgetBase<W>>
 
     public void setUuid(String uuid) {
         this.uuid = uuid;
-    }
-
-    @Override
-    public WidgetData updateData() {
-        return getWidgetData();
     }
 
 }

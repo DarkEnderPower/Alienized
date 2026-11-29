@@ -1,44 +1,94 @@
 package com.darkenderpower.alienized.widgetsTest;
 
+import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
+import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class ServerWidgetHandler {
 
-    public final Map<EntityPlayerMP, ServerWidgetHandlerEntry> widgetHandlers = new HashMap<>();
+    private final EntityPlayerMP player;
+    private final List<ServerWidgetEntry> widgets = new ArrayList<>();
 
-    public void newHandler(EntityPlayerMP player) {
-        if(widgetHandlers.containsKey(player)) return;
-
-        widgetHandlers.put(player, new ServerWidgetHandlerEntry(player));
-    }
-
-    public void removeHandler(EntityPlayerMP player) {
-        widgetHandlers.remove(player);
+    public ServerWidgetHandler(EntityPlayerMP player) {
+        this.player = player;
     }
 
     public void update() {
-        widgetHandlers.forEach((_, handler) -> handler.update());
+
     }
 
-    public NBTTagCompound saveToDiskForAPlayer(EntityPlayerMP player) {
-        return widgetHandlers.get(player).saveToDisk();
+    public NBTTagCompound saveToDisk() {
+        if(widgets.isEmpty()) {
+            return new NBTTagCompound();
+        }
+
+        NBTTagList tagList = new NBTTagList();
+
+        for (ServerWidgetEntry entry : widgets) {
+            NBTTagCompound entryNbt = new NBTTagCompound();
+
+            entryNbt.putString("uuid", entry.uuid());
+            entryNbt.putString("registryId", entry.registryId());
+            entryNbt.putTag("data", entry.data().serializeNBT());
+
+            tagList.appendTag(entryNbt);
+        }
+
+        NBTTagCompound nbt = new NBTTagCompound();
+        nbt.putTag("widgets", tagList);
+
+        return nbt;
     }
 
-    public void loadFromDiskForAPlayer(EntityPlayerMP player, NBTTagCompound nbt) {
-        widgetHandlers.get(player).loadFromDisk(nbt);
+    public void loadFromDisk(NBTTagCompound nbt) {
+        widgets.clear();
+
+        NBTTagList tagList = (NBTTagList) nbt.getTag("widgets");
+
+        if(tagList == null) {
+            return;
+        }
+
+        for(int i = 0; i < tagList.tagCount(); i++) {
+            NBTTagCompound entryNbt = tagList.getCompoundTagAt(i);
+
+            WidgetData widgetData = new WidgetData();
+            widgetData.deserializeNBT((NBTTagCompound) entryNbt.getTag("data"));
+
+            widgets.add(new ServerWidgetEntry(entryNbt.getString("uuid"), entryNbt.getString("registryId"), widgetData));
+        }
     }
 
-    public void addWidget(EntityPlayerMP player, WidgetServerEntry widget) {
-        widgetHandlers.get(player).addWidget(widget);
+    public void addWidget(ServerWidgetEntry widget) {
+        widgets.add(widget);
+
+        PacketHandler.INSTANCE.sendTo(new CreateWidgetOnClient(widget), player);
+
+        //TODO UPDATE?
     }
 
-    public void removeWidget(EntityPlayerMP player, String uuid) {
-        widgetHandlers.get(player).removeWidget(uuid);
+    public void removeWidget(String uuid) {
+        if(widgets.isEmpty()) return;
+
+        int index = -1;
+        int i = 0;
+        for(ServerWidgetEntry widget : widgets) {
+            if(widget.uuid().equals(uuid)) {
+                index = i;
+                break;
+            }
+            i++;
+        }
+
+        if(index != -1) {
+            widgets.remove(index);
+        }
     }
 
 }

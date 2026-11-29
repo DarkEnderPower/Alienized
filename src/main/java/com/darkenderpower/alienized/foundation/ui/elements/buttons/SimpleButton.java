@@ -1,16 +1,10 @@
 package com.darkenderpower.alienized.foundation.ui.elements.buttons;
 
-import com.darkenderpower.alienized.AllColors;
-import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
 import com.darkenderpower.alienized.foundation.ui.render.drawables.IDrawable;
-import com.darkenderpower.alienized.foundation.ui.utils.IInteractable;
-import com.darkenderpower.alienized.foundation.ui.render.drawables.DrawableColor;
 import com.darkenderpower.alienized.foundation.ui.utils.Area;
+import com.darkenderpower.alienized.foundation.ui.utils.ClickStage;
 import com.darkenderpower.alienized.foundation.ui.utils.GuiUtils;
-import net.minecraft.init.SoundEvents;
-import net.minecraft.util.SoundEvent;
 
-import java.awt.*;
 
 public class SimpleButton
     extends AbstractButton<SimpleButton> {
@@ -34,7 +28,45 @@ public class SimpleButton
     }
 
     @Override
+    public boolean onMouseClick(int mouseButton) {
+        if(clickStage == ClickStage.BOTH) {
+            return handleClick(mouseButton);
+        }
+
+        return false;
+    }
+
+    @Override
     public boolean onMouseClickStart(int mouseButton) {
+        if(clickStage == ClickStage.END) {
+            if(mouseButton == 0) {
+                if(isMouseOver()) {
+                    following = true;
+                }
+            }
+        }
+
+        if(clickStage == ClickStage.START) {
+            return handleClick(mouseButton);
+        }
+
+        return false;
+    }
+
+    @Override
+    public boolean onMouseClickEnd(int mouseButton) {
+        if(following) {
+            following = false;
+
+            if(clickStage == ClickStage.END) {
+                return handleClick(mouseButton);
+            }
+        }
+
+        return false;
+    }
+
+    public boolean handleClick(int mouseButton) {
         if(!active) {
             return false;
         }
@@ -73,4 +105,5 @@ public class SimpleButton
         this.hoveredDrawable = hoveredDrawable;
         return getThis();
     }
+
 }

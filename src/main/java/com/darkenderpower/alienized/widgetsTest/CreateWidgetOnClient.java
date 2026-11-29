@@ -10,20 +10,20 @@ import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 public class CreateWidgetOnClient
     extends ClientPacketBase<CreateWidgetOnClient> {
 
-    private WidgetServerEntry widgetServerEntry;
+    private ServerWidgetEntry serverWidgetEntry;
 
     public CreateWidgetOnClient() {
     }
 
-    public CreateWidgetOnClient(WidgetServerEntry widgetServerEntry) {
-        this.widgetServerEntry = widgetServerEntry;
+    public CreateWidgetOnClient(ServerWidgetEntry serverWidgetEntry) {
+        this.serverWidgetEntry = serverWidgetEntry;
     }
 
     @Override
     public void toBytes(ByteBuf buf) {
-        ByteBufUtils.writeUTF8String(buf, widgetServerEntry.uuid());
-        ByteBufUtils.writeUTF8String(buf, widgetServerEntry.registryId());
-        ByteBufUtils.writeTag(buf, widgetServerEntry.data().serializeNBT());
+        ByteBufUtils.writeUTF8String(buf, serverWidgetEntry.uuid());
+        ByteBufUtils.writeUTF8String(buf, serverWidgetEntry.registryId());
+        ByteBufUtils.writeTag(buf, serverWidgetEntry.data().serializeNBT());
     }
 
     @Override
@@ -33,7 +33,7 @@ public class CreateWidgetOnClient
         WidgetData widgetData = new WidgetData();
         widgetData.deserializeNBT(ByteBufUtils.readTag(buf));
 
-        widgetServerEntry = new WidgetServerEntry(
+        serverWidgetEntry = new ServerWidgetEntry(
             uuid,
             registryId,
             widgetData
@@ -42,9 +42,9 @@ public class CreateWidgetOnClient
 
     @Override
     protected void handle(CreateWidgetOnClient message, MessageContext ctx) {
-        WidgetBase<?> widget = WidgetRegister.getById(message.widgetServerEntry.registryId()).widget().get();
-        widget.setUuid(message.widgetServerEntry.uuid());
-        widget.setWidgetData(message.widgetServerEntry.data());
+        WidgetBase<?> widget = WidgetRegister.getById(message.serverWidgetEntry.registryId()).widget().get();
+        widget.setUuid(message.serverWidgetEntry.uuid());
+        widget.setWidgetData(message.serverWidgetEntry.data());
         Internal.alienOverlay.addWidget(widget);
 
     }

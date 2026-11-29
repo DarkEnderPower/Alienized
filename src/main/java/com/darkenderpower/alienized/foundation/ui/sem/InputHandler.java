@@ -1,7 +1,6 @@
 package com.darkenderpower.alienized.foundation.ui.sem;
 
 import com.darkenderpower.alienized.foundation.ui.utils.IInteractable;
-import net.minecraft.client.Minecraft;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
@@ -10,15 +9,12 @@ import java.util.List;
 
 public class InputHandler {
 
-    private long lastMouseEvent = 0;
-
     public boolean handleMouseInput(IInteractable interactable) {
         return handleMouseInput(List.of(interactable));
     }
 
     //todo all this code doesn't imply zLevel of element, if multiple under mouse all will be called
     public boolean handleMouseInput(List<IInteractable> list) {
-
         int mouseButton = Mouse.getEventButton();
         int scroll = Mouse.getEventDWheel();
         boolean keyState = Mouse.getEventButtonState();
@@ -34,32 +30,28 @@ public class InputHandler {
 
         boolean b = false;
 
+        for (IInteractable element : list) {
+            if(element.onMouseClick(mouseButton)){
+                b = true;
+            }
+        }
+
+        if(b) {
+            return true;
+        }
+
         if(keyState) {
             for (IInteractable element : list) {
-                //TODO DOES THIS WORK?
-                if(element.onMouseClick(mouseButton)){
-                    b = true;
-                }
-
                 if(element.onMouseClickStart(mouseButton)){
                     b = true;
                 }
 
-                lastMouseEvent = Minecraft.getSystemTime();
             }
         } else {
             for (IInteractable element : list) {
                 if(element.onMouseClickEnd(mouseButton)){
                     b = true;
                 }
-            }
-        }
-
-        if(lastMouseEvent > 0L) {
-            long l = Minecraft.getSystemTime() - this.lastMouseEvent;
-
-            for (IInteractable element : list) {
-                element.mouseClickMove(mouseButton, l);
             }
         }
 

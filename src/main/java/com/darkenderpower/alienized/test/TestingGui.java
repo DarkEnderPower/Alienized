@@ -8,6 +8,7 @@ import com.darkenderpower.alienized.foundation.ui.elements.list.ListSlider;
 import com.darkenderpower.alienized.foundation.ui.render.drawables.DrawableColor;
 import com.darkenderpower.alienized.foundation.ui.sem.RenderPanel;
 import com.darkenderpower.alienized.foundation.ui.sem.SEM;
+import com.darkenderpower.alienized.foundation.ui.utils.ClickStage;
 import com.darkenderpower.alienized.widgetsTest.TimedClient;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.util.text.Style;
@@ -19,6 +20,8 @@ import java.io.IOException;
 
 
 public class TestingGui extends GuiScreen {
+
+    private SimpleButton simpleButton;
 
     private StateButton button;
     private ListElement listElement;
@@ -33,6 +36,13 @@ public class TestingGui extends GuiScreen {
 
         sem.clearElements();
         RenderPanel panel = sem.panel();
+
+        panel.element(simpleButton = new SimpleButton()
+            .drawable(new DrawableColor(Color.BLACK))
+            .onClick(() -> System.out.println("CHECK ME"))
+            .clickStage(ClickStage.BOTH)
+            .bounds(500, 100, 60, 60)
+        );
 
         panel.element(button = new StateButton()
             .inactiveDrawable(new DrawableColor(Color.BLACK))

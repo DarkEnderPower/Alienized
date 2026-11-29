@@ -1,5 +1,6 @@
 package com.darkenderpower.alienized.foundation.ui.utils;
 
+
 public interface IInteractable {
 
     default boolean onMouseClick(int mouseButton) {
@@ -13,9 +14,6 @@ public interface IInteractable {
     default boolean onMouseClickEnd(int mouseButton) {
         return false;
     }
-
-    //TODO REMOVE?
-    default void mouseClickMove(int mouseButton, long timeSinceLastClick) {}
 
     default boolean onScroll(int scroll) {
         return false;
@@ -32,4 +30,5 @@ public interface IInteractable {
     default boolean onKeyboardClickEnd(char typedChar, int keycode) {
         return false;
     }
+
 }

@@ -1,7 +1,7 @@
 package com.darkenderpower.alienized;
 
 import com.darkenderpower.alienized.content.ui.alien_overlay.AlienOverlay;
-import com.darkenderpower.alienized.widgetsTest.ServerWidgetHandler;
+import com.darkenderpower.alienized.widgetsTest.ServerWidgetManager;
 
 public class Internal {
 
@@ -9,9 +9,9 @@ public class Internal {
     public static AlienOverlay alienOverlay = new AlienOverlay();
 
     //Common
-    public static ServerWidgetHandler overlayServer;
+    public static ServerWidgetManager overlayServer;
 
     public static void initCommon() {
-        overlayServer = new ServerWidgetHandler();
+        overlayServer = new ServerWidgetManager();
     }
 }
