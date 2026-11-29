@@ -14,18 +14,13 @@ import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
+import org.lwjgl.input.Keyboard;
 
 import java.awt.*;
 import java.io.IOException;
 
 
 public class TestingGui extends GuiScreen {
-
-    private SimpleButton simpleButton;
-
-    private StateButton button;
-    private ListElement listElement;
-    private ListSlider listSlider;
 
     private final SEM sem = new SEM();
 
@@ -37,14 +32,22 @@ public class TestingGui extends GuiScreen {
         sem.clearElements();
         RenderPanel panel = sem.panel();
 
-        panel.element(simpleButton = new SimpleButton()
+        panel.element(new SimpleButton()
             .drawable(new DrawableColor(Color.BLACK))
             .onClick(() -> System.out.println("CHECK ME"))
             .clickStage(ClickStage.BOTH)
             .bounds(500, 100, 60, 60)
         );
 
-        panel.element(button = new StateButton()
+        panel.element(new KeyboardClickTestElement()
+//            .onClick(Keyboard.KEY_F, () -> System.out.println("KEY_F"))
+//            .onClick(Keyboard.KEY_G, () -> System.out.println("KEY_G"))
+//            .onClick(Keyboard.KEY_Q, () -> System.out.println("KEY_Q"))
+//            .onClick(Keyboard.KEY_SPACE, () -> System.out.println("KEY_SPACE"))
+            .clickStage(ClickStage.BOTH)
+            .bounds(600, 100, 60, 60));
+
+        panel.element(new StateButton()
             .inactiveDrawable(new DrawableColor(Color.BLACK))
             .state(new StateButton.State(new DrawableColor(Color.CYAN), () -> {}))
             .state(new StateButton.State(new DrawableColor(Color.RED), () -> {}))
@@ -52,7 +55,7 @@ public class TestingGui extends GuiScreen {
             .initState(2)
             .bounds(30, 30, 40, 40));
 
-        listElement = new ListElement(true)
+        ListElement listElement = new ListElement(true)
             .bounds(100, 100, 200, 500);
 
         for(int i = 0; i < 10; i++) {
@@ -69,7 +72,7 @@ public class TestingGui extends GuiScreen {
 
         panel.element(listElement);
 
-        listSlider = new ListSlider(true, 50, listElement)
+        ListSlider listSlider = new ListSlider(true, 50, listElement)
             .bounds(350, 100, 10, 400);
 
 
@@ -98,16 +101,18 @@ public class TestingGui extends GuiScreen {
 
     }
 
+    //TODO Вообще логично бы выпилить код майна на клики мыши и клавы
+    // и сделать всё нужное самой, не знаю вынести в универсальное гуи или метод
     @Override
     public void handleMouseInput() throws IOException {
-        super.handleMouseInput();
         sem.handleMouseInput();
+        super.handleMouseInput();
     }
 
     @Override
     public void handleKeyboardInput() throws IOException {
-        super.handleKeyboardInput();
         sem.handleKeyboardInput();
+        super.handleKeyboardInput();
     }
 
     @Override

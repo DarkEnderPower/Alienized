@@ -2,6 +2,7 @@ package com.darkenderpower.alienized.widgetsTest;
 
 import com.darkenderpower.alienized.Alienized;
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
+import com.darkenderpower.alienized.foundation.ui.utils.Area;
 import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 
 import java.util.Map;
@@ -28,7 +29,8 @@ public abstract class WidgetBase <W extends WidgetBase<W>>
 
     protected void applyExtraFields(Map<String, ValueField> fields) {}
 
-    public void onCreation() {
+    @Override
+    protected void updateElement() {
         bounds(
             widgetData.getIntData(Alienized.asName("x")),
             widgetData.getIntData(Alienized.asName("y")),

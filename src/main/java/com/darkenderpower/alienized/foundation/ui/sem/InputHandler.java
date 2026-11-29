@@ -13,22 +13,24 @@ public class InputHandler {
         return handleMouseInput(List.of(interactable));
     }
 
-    //todo all this code doesn't imply zLevel of element, if multiple under mouse all will be called
+    //todo all this code doesn't imply zLevel of element,
+    // if multiple under mouse all will be activated
     public boolean handleMouseInput(List<IInteractable> list) {
         int mouseButton = Mouse.getEventButton();
         int scroll = Mouse.getEventDWheel();
         boolean keyState = Mouse.getEventButtonState();
 
+        boolean b = false;
 
         if(scroll != 0) {
             for (IInteractable element : list) {
-                element.onScroll(scroll);
+                b = element.onScroll(scroll);
             }
-
-            return true;
         }
 
-        boolean b = false;
+        if(b) {
+            return true;
+        }
 
         for (IInteractable element : list) {
             if(element.onMouseClick(mouseButton)){
@@ -70,12 +72,18 @@ public class InputHandler {
 
         boolean b = false;
 
+        for (IInteractable element : list) {
+            if(element.onKeyboardClick(typedChar, keyCode)){
+                b = true;
+            }
+        }
+
+        if(b) {
+            return true;
+        }
+
         if(keyState) {
             for (IInteractable element : list) {
-                if(element.onKeyboardClick(typedChar, keyCode)){
-                    b = true;
-                }
-
                 if(element.onKeyboardClickStart(typedChar, keyCode)){
                     b = true;
                 }
@@ -90,5 +98,6 @@ public class InputHandler {
 
         return b;
     }
+
 }
 

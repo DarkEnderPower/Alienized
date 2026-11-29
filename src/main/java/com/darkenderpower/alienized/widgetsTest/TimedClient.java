@@ -18,10 +18,10 @@ public class TimedClient {
         UUID uuid = UUID.randomUUID();
 
         widgetRegistryEntry.widgetData()
-            .intData("x", area.getX())
-            .intData("y", area.getY())
-            .intData("width", area.getWidth())
-            .intData("height", area.getHeight());
+            .intData(Alienized.asName("x"), area.getX())
+            .intData(Alienized.asName("y"), area.getY())
+            .intData(Alienized.asName("width"), area.getWidth())
+            .intData(Alienized.asName("height"), area.getHeight());
 
         PacketHandler.INSTANCE.sendToServer(
             new NewWidgetPacket(uuid.toString(), Alienized.asName("widgetTest"), widgetRegistryEntry.widgetData()));

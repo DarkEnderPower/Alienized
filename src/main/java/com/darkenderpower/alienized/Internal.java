@@ -1,7 +1,7 @@
 package com.darkenderpower.alienized;
 
 import com.darkenderpower.alienized.content.ui.alien_overlay.AlienOverlay;
-import com.darkenderpower.alienized.widgetsTest.ServerWidgetManager;
+import com.darkenderpower.alienized.widgetsTest.server.ServerWidgetManager;
 
 public class Internal {
 

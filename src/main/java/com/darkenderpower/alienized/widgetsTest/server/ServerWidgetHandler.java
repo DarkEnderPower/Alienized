@@ -1,6 +1,8 @@
-package com.darkenderpower.alienized.widgetsTest;
+package com.darkenderpower.alienized.widgetsTest.server;
 
 import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
+import com.darkenderpower.alienized.widgetsTest.CreateWidgetOnClient;
+import com.darkenderpower.alienized.widgetsTest.RemoveWidgetOnClient;
 import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
@@ -19,10 +21,6 @@ public class ServerWidgetHandler {
         this.player = player;
     }
 
-    public void update() {
-
-    }
-
     public NBTTagCompound saveToDisk() {
         if(widgets.isEmpty()) {
             return new NBTTagCompound();
@@ -33,9 +31,9 @@ public class ServerWidgetHandler {
         for (ServerWidgetEntry entry : widgets) {
             NBTTagCompound entryNbt = new NBTTagCompound();
 
-            entryNbt.putString("uuid", entry.uuid());
-            entryNbt.putString("registryId", entry.registryId());
-            entryNbt.putTag("data", entry.data().serializeNBT());
+            entryNbt.putString("uuid", entry.getUuid());
+            entryNbt.putString("registryId", entry.getRegistryId());
+            entryNbt.putTag("data", entry.getData().serializeNBT());
 
             tagList.appendTag(entryNbt);
         }
@@ -61,16 +59,14 @@ public class ServerWidgetHandler {
             WidgetData widgetData = new WidgetData();
             widgetData.deserializeNBT((NBTTagCompound) entryNbt.getTag("data"));
 
-            widgets.add(new ServerWidgetEntry(entryNbt.getString("uuid"), entryNbt.getString("registryId"), widgetData));
+            widgets.add(new ServerWidgetEntry(this, entryNbt.getString("uuid"), entryNbt.getString("registryId"), widgetData));
         }
     }
 
-    public void addWidget(ServerWidgetEntry widget) {
-        widgets.add(widget);
+    public void addWidget(String uuid, String registryId, WidgetData data) {
+        widgets.add(new ServerWidgetEntry(this, uuid, registryId, data));
 
-        PacketHandler.INSTANCE.sendTo(new CreateWidgetOnClient(widget), player);
-
-        //TODO UPDATE?
+        PacketHandler.INSTANCE.sendTo(new CreateWidgetOnClient(uuid, registryId, data), player);
     }
 
     public void removeWidget(String uuid) {
@@ -79,7 +75,7 @@ public class ServerWidgetHandler {
         int index = -1;
         int i = 0;
         for(ServerWidgetEntry widget : widgets) {
-            if(widget.uuid().equals(uuid)) {
+            if(widget.getUuid().equals(uuid)) {
                 index = i;
                 break;
             }
@@ -89,6 +85,17 @@ public class ServerWidgetHandler {
         if(index != -1) {
             widgets.remove(index);
         }
+
+        PacketHandler.INSTANCE.sendTo(new RemoveWidgetOnClient(uuid), player);
     }
 
+    public void sendWidgetsToClient(EntityPlayerMP player) {
+        for(ServerWidgetEntry entry : widgets) {
+            PacketHandler.INSTANCE.sendTo(new CreateWidgetOnClient(entry.getUuid(), entry.getRegistryId(), entry.getData()), player);
+        }
+    }
+
+    public EntityPlayerMP getPlayer() {
+        return player;
+    }
 }

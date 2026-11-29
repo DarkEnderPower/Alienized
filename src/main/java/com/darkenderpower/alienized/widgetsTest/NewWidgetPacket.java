@@ -62,6 +62,6 @@ public class NewWidgetPacket
 
     @Override
     protected void handle(NewWidgetPacket message, MessageContext ctx) {
-        Internal.overlayServer.addWidget(ctx.getServerHandler().player, new ServerWidgetEntry(message.uuid, message.registryId, message.widgetData));
+        Internal.overlayServer.addWidget(ctx.getServerHandler().player, message.uuid, message.registryId, message.widgetData);
     }
 }

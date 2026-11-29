@@ -1,10 +1,12 @@
 package com.darkenderpower.alienized.foundation.network.packets;
 
+import com.darkenderpower.alienized.foundation.utils.Side;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+
 
 public abstract class PacketBase <P extends PacketBase<P>>
         implements IMessage, IMessageHandler<P, IMessage> {
@@ -19,7 +21,7 @@ public abstract class PacketBase <P extends PacketBase<P>>
 
     @Override
     public final IMessage onMessage(P message, MessageContext ctx) {
-        if(isClientToServerPacket()) {
+        if(getSide() == Side.SERVER) {
             ctx.getServerHandler().player.getServerWorld().addScheduledTask(() -> handle(message, ctx));
         } else {
             Minecraft.getMinecraft().addScheduledTask(() -> handle(message, ctx));
@@ -30,6 +32,6 @@ public abstract class PacketBase <P extends PacketBase<P>>
 
     protected abstract void handle(P message, MessageContext ctx);
 
-    protected abstract boolean isClientToServerPacket();
+    protected abstract Side getSide();
 
 }

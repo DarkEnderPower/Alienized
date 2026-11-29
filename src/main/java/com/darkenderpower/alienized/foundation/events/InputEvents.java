@@ -23,14 +23,12 @@ public class InputEvents {
         event.setCanceled(handleKeyboardEvent(event.getGui()));
     }
 
-
-
     private static boolean handleKeyboardEvent(GuiScreen guiScreen) {
         char typedChar = Keyboard.getEventCharacter();
         int keyCode = Keyboard.getEventKey();
         boolean keyState = Keyboard.getEventKeyState();
 
-        if(keyCode == Keyboard.KEY_F) {
+        if(keyCode == Keyboard.KEY_F && !(guiScreen instanceof TestingGui)) {
             ClientUtils.displayScreen(new TestingGui());
             return true;
         } else if(handleAlienOverlay(guiScreen, keyCode, keyState)) {

@@ -1,5 +1,6 @@
-package com.darkenderpower.alienized.widgetsTest;
+package com.darkenderpower.alienized.widgetsTest.server;
 
+import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -11,6 +12,10 @@ public class ServerWidgetManager {
 
     public final Map<EntityPlayerMP, ServerWidgetHandler> widgetHandlers = new HashMap<>();
 
+    public void update() {
+        //widgetHandlers.forEach((_, handler) -> handler.update());
+    }
+
     public void newHandler(EntityPlayerMP player) {
         if(widgetHandlers.containsKey(player)) return;
 
@@ -21,10 +26,6 @@ public class ServerWidgetManager {
         widgetHandlers.remove(player);
     }
 
-    public void update() {
-        widgetHandlers.forEach((_, handler) -> handler.update());
-    }
-
     public NBTTagCompound saveToDiskForAPlayer(EntityPlayerMP player) {
         return widgetHandlers.get(player).saveToDisk();
     }
@@ -33,12 +34,16 @@ public class ServerWidgetManager {
         widgetHandlers.get(player).loadFromDisk(nbt);
     }
 
-    public void addWidget(EntityPlayerMP player, ServerWidgetEntry widget) {
-        widgetHandlers.get(player).addWidget(widget);
+    public void addWidget(EntityPlayerMP player, String uuid, String registryId, WidgetData data) {
+        widgetHandlers.get(player).addWidget(uuid, registryId, data);
     }
 
     public void removeWidget(EntityPlayerMP player, String uuid) {
         widgetHandlers.get(player).removeWidget(uuid);
+    }
+
+    public void sendWidgetsToClient(EntityPlayerMP player) {
+        widgetHandlers.get(player).sendWidgetsToClient(player);
     }
 
 }

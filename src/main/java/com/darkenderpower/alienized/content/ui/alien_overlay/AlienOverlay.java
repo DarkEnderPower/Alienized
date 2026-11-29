@@ -1,10 +1,11 @@
 package com.darkenderpower.alienized.content.ui.alien_overlay;
 
+import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
-import com.darkenderpower.alienized.foundation.ui.elements.buttons.SimpleButton;
 import com.darkenderpower.alienized.foundation.ui.sem.SEM;
 import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
 import com.darkenderpower.alienized.foundation.utils.ClientUtils;
+import com.darkenderpower.alienized.widgetsTest.GetWidgetsFromServerPacket;
 import com.darkenderpower.alienized.widgetsTest.WidgetBase;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
@@ -12,9 +13,11 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.GlStateManager;
 import org.lwjgl.input.Mouse;
 
+import javax.annotation.Nullable;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+
 
 public class AlienOverlay {
 
@@ -28,6 +31,8 @@ public class AlienOverlay {
 
     public void render() {
         if(visible) {
+
+
             Minecraft mc = Minecraft.getMinecraft();
             int mouseX = Mouse.getEventX() * guiContainer.width / mc.displayWidth;
             int mouseY = guiContainer.height - Mouse.getEventY() * guiContainer.height / mc.displayHeight - 1;
@@ -58,11 +63,13 @@ public class AlienOverlay {
 
     public void turnOn() {
         guiContainer = (GuiContainer) ClientUtils.getCurrentScreen();
+        PacketHandler.INSTANCE.sendToServer(new GetWidgetsFromServerPacket());
         visible = true;
     }
 
     public void turnOff() {
         visible = false;
+        clearWidgets();
     }
 
     public void toggleVisibility() {
@@ -79,7 +86,36 @@ public class AlienOverlay {
 
     public void addWidget(WidgetBase<?> widget) {
         widgets.add(widget);
-        widget.onCreation();
+    }
+
+    public void clearWidgets() {
+        widgets.clear();
+    }
+
+    public void removeWidget(String uuid) {
+        int index = -1;
+
+        for(int i = 0; i < widgets.size(); i++) {
+            if(widgets.get(i).getUuid().equals(uuid)) {
+                index = i;
+                break;
+            }
+        }
+
+        if(index != -1) {
+            widgets.remove(index);
+        }
+    }
+
+    @Nullable
+    public WidgetBase<?> getWidgetByUuid(String uuid) {
+        for(WidgetBase<?> widget : widgets) {
+            if(widget.getUuid().equals(uuid)) {
+                return widget;
+            }
+        }
+
+        return null;
     }
 
 }

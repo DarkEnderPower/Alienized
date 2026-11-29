@@ -14,7 +14,9 @@ import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
+import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 import net.minecraftforge.fml.relauncher.Side;
+
 
 @Mod.EventBusSubscriber(value = Side.CLIENT, modid = "@{MOD_ID}")
 public class ClientEvents {
@@ -47,4 +49,10 @@ public class ClientEvents {
             ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(block), 0, new ModelResourceLocation(block.getRegistryName(), "inventory"));
         }
     }
+
+    @SubscribeEvent
+    public static void clientDisconnectFromServer(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
+        Internal.alienOverlay.clearWidgets();
+    }
+
 }
