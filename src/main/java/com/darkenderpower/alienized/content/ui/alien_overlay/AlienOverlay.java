@@ -39,8 +39,7 @@ public class AlienOverlay {
             if (!widgets.isEmpty()) {
                 WidgetBase<?> widget = Internal.overlayClient.getWidgets().getFirst();
                 if(widget != null) {
-                    //System.out.println(widget.getWidgetData().toString());
-                    //System.out.println(widget.getWidgetData().getData("aboba2").getData());
+                    System.out.println(widget.getWidgetData().getData("aboba2").getData());
                 }
             }
 

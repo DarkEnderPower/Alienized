@@ -93,24 +93,6 @@ public class TestingGui extends GuiScreen {
             .drawable(new DrawableColor(Color.CYAN))
             .onClick(TimedClient::testNewWidget)
             .bounds(300, 50, 40, 40));
-
-        panel.element(new SimpleButton()
-            .drawable(new DrawableColor(Color.RED))
-            .onClick(() -> System.out.println(data))
-            .bounds(360, 50, 40, 40));
-
-        panel.element(new SimpleButton()
-            .drawable(new DrawableColor(Color.GREEN))
-            .onClick(() -> {
-                NBTTagCompound nbt = data.serializeNBT();
-
-                WidgetData widgetData = new WidgetData();
-                widgetData.deserializeNBT(nbt);
-
-                //System.out.println(widgetData);
-            })
-            .bounds(420, 50, 40, 40));
-
     }
 
     @Override

@@ -201,21 +201,11 @@ public class WidgetData
     public void deserializeNBT(NBTTagCompound nbt) {
         NBTTagList tagList = (NBTTagList) nbt.getTag("data");
 
-        Map<String, IData<?>> dataList123 = new HashMap<>();
-
         for(int i = 0; i < tagList.tagCount(); i++) {
             NBTTagCompound dataNbt = tagList.getCompoundTagAt(i);
-
             IData<?> data = DataRegister.getDataById(dataNbt.getString("dataId"));
             data.deserializeNBT((NBTTagCompound) dataNbt.getTag("dataNbt"));
-
             data(dataNbt.getString("dataName"), data);
-
-            dataList123.put(dataNbt.getString("dataName"), data);
-
-            System.out.println("DataList123");
-
-            dataList123.forEach((s, iData) -> System.out.println("Data name: " + s + "    DataId: " + iData.getUniqueId() + "      Data:" + iData.getData()));
         }
     }
 
