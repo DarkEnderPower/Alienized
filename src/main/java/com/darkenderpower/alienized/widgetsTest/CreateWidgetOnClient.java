@@ -45,7 +45,7 @@ public class CreateWidgetOnClient
         WidgetBase<?> widget = WidgetRegister.getById(message.registryId).widget().get();
         widget.setUuid(message.uuid);
         widget.setWidgetData(message.widgetData);
-        Internal.alienOverlay.addWidget(widget);
+        Internal.overlayClient.addWidget(widget);
 
     }
 

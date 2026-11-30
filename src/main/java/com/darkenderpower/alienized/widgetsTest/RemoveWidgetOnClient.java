@@ -31,7 +31,7 @@ public class RemoveWidgetOnClient
 
     @Override
     protected void handle(RemoveWidgetOnClient message, MessageContext ctx) {
-        Internal.alienOverlay.removeWidget(message.uuid);
+        Internal.overlayClient.removeWidget(message.uuid);
     }
 
 }

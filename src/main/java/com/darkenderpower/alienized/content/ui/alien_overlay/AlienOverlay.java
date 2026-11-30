@@ -1,16 +1,21 @@
 package com.darkenderpower.alienized.content.ui.alien_overlay;
 
+import com.darkenderpower.alienized.Internal;
 import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
 import com.darkenderpower.alienized.foundation.ui.sem.SEM;
 import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
 import com.darkenderpower.alienized.foundation.utils.ClientUtils;
 import com.darkenderpower.alienized.widgetsTest.GetWidgetsFromServerPacket;
+import com.darkenderpower.alienized.widgetsTest.SendNewWidgetDataToServerPacket;
 import com.darkenderpower.alienized.widgetsTest.WidgetBase;
+import com.darkenderpower.alienized.widgetsTest.widgetData.IData;
+import com.darkenderpower.alienized.widgetsTest.widgetData.IntData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.GlStateManager;
+import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
 import javax.annotation.Nullable;
@@ -31,7 +36,13 @@ public class AlienOverlay {
 
     public void render() {
         if(visible) {
-
+            if (!widgets.isEmpty()) {
+                WidgetBase<?> widget = Internal.overlayClient.getWidgets().getFirst();
+                if(widget != null) {
+                    //System.out.println(widget.getWidgetData().toString());
+                    //System.out.println(widget.getWidgetData().getData("aboba2").getData());
+                }
+            }
 
             Minecraft mc = Minecraft.getMinecraft();
             int mouseX = Mouse.getEventX() * guiContainer.width / mc.displayWidth;
@@ -50,6 +61,32 @@ public class AlienOverlay {
             });
             GlStateManager.popMatrix();
         }
+    }
+
+    public boolean handleMouseInput() {
+        if(visible) {
+
+
+
+            return true;
+        }
+
+        return false;
+    }
+
+    public boolean handleKeyboardInput() {
+        if(visible) {
+            int keyCode = Keyboard.getEventKey();
+            if(keyCode == Keyboard.KEY_Q) {
+                IData<Integer> intData = new IntData();
+                intData.setData(100);
+                PacketHandler.INSTANCE.sendToServer(new SendNewWidgetDataToServerPacket(widgets.getFirst().getUuid(), "aboba2", intData));
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     public void update() {
@@ -118,4 +155,7 @@ public class AlienOverlay {
         return null;
     }
 
+    public List<WidgetBase<?>> getWidgets() {
+        return widgets;
+    }
 }

@@ -23,7 +23,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void onDrawForegroundPost(GuiScreenEvent.DrawScreenEvent.Post event) {
-        Internal.alienOverlay.render();
+        Internal.overlayClient.render();
     }
 
     @SubscribeEvent
@@ -31,12 +31,12 @@ public class ClientEvents {
         if (event.phase == TickEvent.Phase.START) return;
         if(Minecraft.getMinecraft().world == null) return;
 
-        Internal.alienOverlay.update();
+        Internal.overlayClient.update();
     }
 
     @SubscribeEvent
     public static void onItemTooltip(RenderTooltipEvent.Pre event) {
-        event.setCanceled(Internal.alienOverlay.isVisible());
+        event.setCanceled(Internal.overlayClient.isVisible());
     }
 
     @SubscribeEvent
@@ -52,7 +52,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void clientDisconnectFromServer(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
-        Internal.alienOverlay.clearWidgets();
+        Internal.overlayClient.clearWidgets();
     }
 
 }

@@ -1,6 +1,7 @@
 package com.darkenderpower.alienized.test;
 
 import com.darkenderpower.alienized.AllColors;
+import com.darkenderpower.alienized.Internal;
 import com.darkenderpower.alienized.foundation.ui.elements.buttons.SimpleButton;
 import com.darkenderpower.alienized.foundation.ui.elements.buttons.StateButton;
 import com.darkenderpower.alienized.foundation.ui.elements.list.ListElement;
@@ -10,11 +11,13 @@ import com.darkenderpower.alienized.foundation.ui.sem.RenderPanel;
 import com.darkenderpower.alienized.foundation.ui.sem.SEM;
 import com.darkenderpower.alienized.foundation.ui.utils.ClickStage;
 import com.darkenderpower.alienized.widgetsTest.TimedClient;
+import com.darkenderpower.alienized.widgetsTest.WidgetBase;
+import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
-import org.lwjgl.input.Keyboard;
 
 import java.awt.*;
 import java.io.IOException;
@@ -23,6 +26,13 @@ import java.io.IOException;
 public class TestingGui extends GuiScreen {
 
     private final SEM sem = new SEM();
+
+    WidgetData data = new WidgetData()
+        .intData("One", 1)
+        .intData("Two", 2)
+        .intData("Three", 3)
+        .stringData("Str", "Abobus")
+        .stringData("Str2", "2Abobus2");
 
     @Override
     public void initGui() {
@@ -34,8 +44,8 @@ public class TestingGui extends GuiScreen {
 
         panel.element(new SimpleButton()
             .drawable(new DrawableColor(Color.BLACK))
-            .onClick(() -> System.out.println("CHECK ME"))
-            .clickStage(ClickStage.BOTH)
+                .onClick(() -> System.out.println("da"))
+            .clickStage(ClickStage.START)
             .bounds(500, 100, 60, 60)
         );
 
@@ -79,7 +89,27 @@ public class TestingGui extends GuiScreen {
         panel.element(listSlider);
 
 
-        panel.element(new SimpleButton().drawable(new DrawableColor(Color.CYAN)).onClick(TimedClient::testNewWidget).bounds(300, 50, 40, 40));
+        panel.element(new SimpleButton()
+            .drawable(new DrawableColor(Color.CYAN))
+            .onClick(TimedClient::testNewWidget)
+            .bounds(300, 50, 40, 40));
+
+        panel.element(new SimpleButton()
+            .drawable(new DrawableColor(Color.RED))
+            .onClick(() -> System.out.println(data))
+            .bounds(360, 50, 40, 40));
+
+        panel.element(new SimpleButton()
+            .drawable(new DrawableColor(Color.GREEN))
+            .onClick(() -> {
+                NBTTagCompound nbt = data.serializeNBT();
+
+                WidgetData widgetData = new WidgetData();
+                widgetData.deserializeNBT(nbt);
+
+                //System.out.println(widgetData);
+            })
+            .bounds(420, 50, 40, 40));
 
     }
 

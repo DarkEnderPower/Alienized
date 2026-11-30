@@ -6,7 +6,7 @@ import com.darkenderpower.alienized.widgetsTest.server.ServerWidgetManager;
 public class Internal {
 
     //Client
-    public static AlienOverlay alienOverlay = new AlienOverlay();
+    public static AlienOverlay overlayClient = new AlienOverlay();
 
     //Common
     public static ServerWidgetManager overlayServer;

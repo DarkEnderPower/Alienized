@@ -30,38 +30,20 @@ public class NewWidgetPacket
     public void toBytes(ByteBuf buf) {
         ByteBufUtils.writeUTF8String(buf, uuid);
         ByteBufUtils.writeUTF8String(buf, registryId);
-        int dataCount = widgetData.getAllData().size();
-        buf.writeInt(dataCount);
-
-        for(int i = 0; i <= dataCount; i++) {
-            widgetData.getAllData().forEach((dataName, data) -> {
-                ByteBufUtils.writeUTF8String(buf, dataName);
-                ByteBufUtils.writeUTF8String(buf, data.getUniqueId());
-                ByteBufUtils.writeTag(buf, data.serializeNBT());
-            });
-        }
+        ByteBufUtils.writeTag(buf, widgetData.serializeNBT());
     }
 
     @Override
     public void fromBytes(ByteBuf buf) {
         uuid = ByteBufUtils.readUTF8String(buf);
         registryId = ByteBufUtils.readUTF8String(buf);
-        int dataCount = buf.readInt();
-
         widgetData = new WidgetData();
-
-        for(int i = 0; i <= dataCount; i++) {
-            String dataName = ByteBufUtils.readUTF8String(buf);
-            String dataId = ByteBufUtils.readUTF8String(buf);
-            NBTTagCompound nbt = ByteBufUtils.readTag(buf);
-            IData<?> data = DataRegister.getDataById(dataId);
-            data.deserializeNBT(nbt);
-            widgetData.data(dataName, data);
-        }
+        widgetData.deserializeNBT(ByteBufUtils.readTag(buf));
     }
 
     @Override
     protected void handle(NewWidgetPacket message, MessageContext ctx) {
+        //System.out.println(message.widgetData);
         Internal.overlayServer.addWidget(ctx.getServerHandler().player, message.uuid, message.registryId, message.widgetData);
     }
 }

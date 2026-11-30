@@ -5,7 +5,7 @@ import com.darkenderpower.alienized.widgetsTest.UpdateClientWidgetDataPacket;
 import com.darkenderpower.alienized.widgetsTest.widgetData.IData;
 import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 
-class ServerWidgetEntry {
+public class ServerWidgetEntry {
 
     private final ServerWidgetHandler handler;
     private final String uuid;
@@ -13,7 +13,7 @@ class ServerWidgetEntry {
     private final WidgetData data;
     private final WidgetData lastData;
 
-    public ServerWidgetEntry(ServerWidgetHandler handler, String uuid, String registryId, WidgetData data) {
+    ServerWidgetEntry(ServerWidgetHandler handler, String uuid, String registryId, WidgetData data) {
         this.handler = handler;
         this.uuid = uuid;
         this.registryId = registryId;
@@ -22,7 +22,7 @@ class ServerWidgetEntry {
         lastData = data;
     }
 
-    private <T> void detectAndSendChangesForData(String dataName) {
+    public <T> void detectAndSendChangesForData(String dataName) {
         IData<T> d = (IData<T>) lastData.getData(dataName);
         IData<T> d1 = (IData<T>) data.getData(dataName);
 

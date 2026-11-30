@@ -16,6 +16,7 @@ public class PacketHandler {
         PacketHandler.INSTANCE.registerMessage(NewWidgetPacket.class, NewWidgetPacket.class, idx++, Side.SERVER);
         PacketHandler.INSTANCE.registerMessage(DeleteWidgetPacket.class, DeleteWidgetPacket.class, idx++, Side.SERVER);
         PacketHandler.INSTANCE.registerMessage(GetWidgetsFromServerPacket.class, GetWidgetsFromServerPacket.class, idx++, Side.SERVER);
+        PacketHandler.INSTANCE.registerMessage(SendNewWidgetDataToServerPacket.class, SendNewWidgetDataToServerPacket.class, idx++, Side.SERVER);
 
         //server -> client
         PacketHandler.INSTANCE.registerMessage(CreateWidgetOnClient.class, CreateWidgetOnClient.class, idx++, Side.CLIENT);

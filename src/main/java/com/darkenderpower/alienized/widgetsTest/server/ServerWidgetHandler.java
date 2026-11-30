@@ -69,7 +69,17 @@ public class ServerWidgetHandler {
         PacketHandler.INSTANCE.sendTo(new CreateWidgetOnClient(uuid, registryId, data), player);
     }
 
-    public void removeWidget(String uuid) {
+    public ServerWidgetEntry getServerWidget(String uuid) {
+        for(ServerWidgetEntry entry : widgets) {
+            if(entry.getUuid().equals(uuid)) {
+                return entry;
+            }
+        }
+
+        return null;
+    }
+
+    public void removeServerWidget(String uuid) {
         if(widgets.isEmpty()) return;
 
         int index = -1;
@@ -93,6 +103,12 @@ public class ServerWidgetHandler {
         for(ServerWidgetEntry entry : widgets) {
             PacketHandler.INSTANCE.sendTo(new CreateWidgetOnClient(entry.getUuid(), entry.getRegistryId(), entry.getData()), player);
         }
+    }
+
+    public void newWidgetData(String uuid, String dataName, NBTTagCompound nbt) {
+        ServerWidgetEntry entry = getServerWidget(uuid);
+        entry.getData().getData(dataName).deserializeNBT(nbt);
+        entry.detectAndSendChangesForData(dataName);
     }
 
     public EntityPlayerMP getPlayer() {

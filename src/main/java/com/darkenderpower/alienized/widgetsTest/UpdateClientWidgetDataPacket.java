@@ -2,7 +2,6 @@ package com.darkenderpower.alienized.widgetsTest;
 
 import com.darkenderpower.alienized.Internal;
 import com.darkenderpower.alienized.foundation.network.packets.ClientPacketBase;
-import com.darkenderpower.alienized.widgetsTest.widgetData.DataRegister;
 import com.darkenderpower.alienized.widgetsTest.widgetData.IData;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.nbt.NBTTagCompound;
@@ -43,7 +42,7 @@ public class UpdateClientWidgetDataPacket
     @Override
     protected void handle(UpdateClientWidgetDataPacket message, MessageContext ctx) {
 
-        Internal.alienOverlay.getWidgetByUuid(message.uuid)
+        Internal.overlayClient.getWidgetByUuid(message.uuid)
             .getWidgetData()
             .getData(message.dataName)
             .deserializeNBT(message.dataNbt);

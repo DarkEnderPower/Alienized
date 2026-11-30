@@ -11,7 +11,7 @@ import java.util.UUID;
 public class TimedClient {
 
     public static void testNewWidget() {
-        newWidget(WidgetRegister.getById(Alienized.asName("widgetTest")), new Area(40, 40, 40, 40));
+        newWidget(WidgetRegister.getById(Alienized.asName("widgetTest")), new Area(39, 41, 45, 52));
     }
 
     public static void newWidget(WidgetRegistryEntry<?> widgetRegistryEntry, Area area) {

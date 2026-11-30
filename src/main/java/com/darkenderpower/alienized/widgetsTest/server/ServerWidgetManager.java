@@ -39,11 +39,15 @@ public class ServerWidgetManager {
     }
 
     public void removeWidget(EntityPlayerMP player, String uuid) {
-        widgetHandlers.get(player).removeWidget(uuid);
+        widgetHandlers.get(player).removeServerWidget(uuid);
     }
 
     public void sendWidgetsToClient(EntityPlayerMP player) {
         widgetHandlers.get(player).sendWidgetsToClient(player);
+    }
+
+    public void newWidgetData(EntityPlayerMP player, String uuid, String dataName, NBTTagCompound nbt) {
+        widgetHandlers.get(player).newWidgetData(uuid, dataName, nbt);
     }
 
 }
