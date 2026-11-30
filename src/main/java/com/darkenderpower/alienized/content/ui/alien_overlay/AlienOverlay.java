@@ -30,20 +30,13 @@ public class AlienOverlay {
     private GuiContainer guiContainer;
 
     private final SEM sem = new SEM();
+    private Minecraft mc;
 
     //TODO
     private final List<WidgetBase<?>> widgets = new ArrayList<>();
 
     public void render() {
         if(visible) {
-            if (!widgets.isEmpty()) {
-                WidgetBase<?> widget = Internal.overlayClient.getWidgets().getFirst();
-                if(widget != null) {
-                    System.out.println(widget.getWidgetData().getData("aboba2").getData());
-                }
-            }
-
-            Minecraft mc = Minecraft.getMinecraft();
             int mouseX = Mouse.getEventX() * guiContainer.width / mc.displayWidth;
             int mouseY = guiContainer.height - Mouse.getEventY() * guiContainer.height / mc.displayHeight - 1;
 
@@ -100,6 +93,7 @@ public class AlienOverlay {
     public void turnOn() {
         guiContainer = (GuiContainer) ClientUtils.getCurrentScreen();
         PacketHandler.INSTANCE.sendToServer(new GetWidgetsFromServerPacket());
+        mc = Minecraft.getMinecraft();
         visible = true;
     }
 

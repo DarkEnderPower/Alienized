@@ -21,7 +21,7 @@ public class WidgetRegister {
             Alienized.asName("widgetTest"),
             WidgetTest::new,
             List.of("Test Widget"),
-            Map.of(),
+            List.of(),
             new WidgetData()
                 .stringData("aboba", "ABBA")
                 .intData("aboba2", 34512)
@@ -37,7 +37,7 @@ public class WidgetRegister {
         Supplier<W> widget,
         List<String> description,
         //TODO
-        Map<String, ValueField> fields,
+        List<ValueField> fields,
         WidgetData widgetData) {
         widgetRegistryEntries.put(registryId, new WidgetRegistryEntry<>(widget, description, fields, widgetData));
     }

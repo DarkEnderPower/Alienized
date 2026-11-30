@@ -6,15 +6,19 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.INBTSerializable;
 
-import javax.annotation.Nullable;
 import java.util.*;
 import java.util.function.Supplier;
-
 
 public class WidgetData
     implements INBTSerializable<NBTTagCompound> {
 
     private final Map<String, IData<?>> dataList = new HashMap<>();
+
+    public <V> WidgetData data(String name, IData<V> data, V value) {
+        data.setData(value);
+        dataList.put(name, data);
+        return this;
+    }
 
     public WidgetData data(String name, IData<?> data) {
         dataList.put(name, data);
