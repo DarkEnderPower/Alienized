@@ -2,11 +2,8 @@ package com.darkenderpower.alienized.widgetsTest;
 
 import com.darkenderpower.alienized.Internal;
 import com.darkenderpower.alienized.foundation.network.packets.ServerPacketBase;
-import com.darkenderpower.alienized.widgetsTest.widgetData.DataRegister;
-import com.darkenderpower.alienized.widgetsTest.widgetData.IData;
 import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 

@@ -1,16 +1,9 @@
 package com.darkenderpower.alienized.widgetsTest.widgetData;
 
-import com.darkenderpower.alienized.Alienized;
 import net.minecraft.nbt.NBTTagCompound;
-
 
 public class IntData
     extends AbstractData<Integer> {
-
-    @Override
-    public String getUniqueId() {
-        return Alienized.asName("intData");
-    }
 
     @Override
     public NBTTagCompound serializeNBT() {

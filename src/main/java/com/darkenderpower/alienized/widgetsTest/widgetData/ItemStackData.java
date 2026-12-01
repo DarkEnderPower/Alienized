@@ -1,9 +1,7 @@
 package com.darkenderpower.alienized.widgetsTest.widgetData;
 
-import com.darkenderpower.alienized.Alienized;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-
 
 public class ItemStackData
     extends AbstractData<ItemStack> {
@@ -16,11 +14,6 @@ public class ItemStackData
     @Override
     public boolean compare(ItemStack other) {
         return ItemStack.areItemStacksEqualUsingNBTShareTag(data, other);
-    }
-
-    @Override
-    public String getUniqueId() {
-        return Alienized.asName("itemStackData");
     }
 
     @Override

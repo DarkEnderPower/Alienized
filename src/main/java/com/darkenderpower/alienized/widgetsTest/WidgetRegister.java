@@ -1,10 +1,7 @@
 package com.darkenderpower.alienized.widgetsTest;
 
 import com.darkenderpower.alienized.Alienized;
-import com.darkenderpower.alienized.widgetsTest.widgetData.IData;
-import com.darkenderpower.alienized.widgetsTest.widgetData.IntData;
-import com.darkenderpower.alienized.widgetsTest.widgetData.StringData;
-import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
+import com.darkenderpower.alienized.widgetsTest.widgetData.*;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -23,8 +20,8 @@ public class WidgetRegister {
             List.of("Test Widget"),
             List.of(),
             new WidgetData()
-                .stringData("aboba", "ABBA")
-                .intData("aboba2", 34512)
+                .data("aboba", AllDataTypes.StringData, "ABBA")
+                .data("aboba2", AllDataTypes.IntData, 34512)
         );
     }
 

@@ -1,5 +1,6 @@
 package com.darkenderpower.alienized.widgetsTest.widgetData;
 
+import com.darkenderpower.alienized.foundation.utils.Registry;
 import com.darkenderpower.alienized.foundation.utils.StringBuilder;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -7,115 +8,43 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.common.util.INBTSerializable;
 
 import java.util.*;
-import java.util.function.Supplier;
 
 public class WidgetData
     implements INBTSerializable<NBTTagCompound> {
 
-    private final Map<String, IData<?>> dataList = new HashMap<>();
+    private final Map<String, Registry<IData<?>>> dataList = new HashMap<>();
 
-    public <V> WidgetData data(String name, IData<V> data, V value) {
+    public <V> WidgetData data(String name, DataRegistryEntry<V> entry, V value) {
+        IData<V> data = entry.get();
         data.setData(value);
-        dataList.put(name, data);
+        dataList.put(name, new Registry<>(entry.registryId(), entry.get()));
         return this;
     }
 
-    public WidgetData data(String name, IData<?> data) {
-        dataList.put(name, data);
+    public WidgetData data(String name, DataRegistryEntry<?> entry) {
+        dataList.put(name, new Registry<>(entry.registryId(), entry.get()));
         return this;
     }
 
-    public WidgetData data(Map<String, IData<?>> list) {
-        dataList.putAll(list);
+    public WidgetData data(String name, String registryId, IData<?> data) {
+        dataList.put(name, new Registry<>(registryId, data));
+        return this;
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    public WidgetData data(String name, String registryId, NBTTagCompound nbt) {
+        IData<?> data = AllDataTypes.getDataById(registryId);
+        data.deserializeNBT(nbt);
+        dataList.put(name, new Registry<>(registryId, data));
         return this;
     }
 
     public IData<?> getData(String name) {
-        return dataList.get(name);
+        return dataList.get(name).entry();
     }
 
-    public Map<String, IData<?>> getAllData() {
+    public Map<String, Registry<IData<?>>> getAllData() {
         return dataList;
-    }
-
-    public WidgetData intData(String name) {
-        newEmptyData(name, IntData::new);
-        return this;
-    }
-
-    public WidgetData intData(String name, int data) {
-        newData(name, IntData::new, data);
-        return this;
-    }
-
-    public WidgetData longData(String name, long data) {
-        newData(name, LongData::new, data);
-        return this;
-    }
-
-    public WidgetData longData(String name) {
-        newEmptyData(name, LongData::new);
-        return this;
-    }
-
-    public WidgetData booleanData(String name, boolean data) {
-        newData(name, BooleanData::new, data);
-        return this;
-    }
-
-    public WidgetData booleanData(String name) {
-        newEmptyData(name, BooleanData::new);
-        return this;
-    }
-
-    public WidgetData floatData(String name, float data) {
-        newData(name, FloatData::new, data);
-        return this;
-    }
-
-    public WidgetData floatData(String name) {
-        newEmptyData(name, FloatData::new);
-        return this;
-    }
-
-    public WidgetData doubleData(String name, double data) {
-        newData(name, DoubleData::new, data);
-        return this;
-    }
-
-    public WidgetData doubleData(String name) {
-        newEmptyData(name, DoubleData::new);
-        return this;
-    }
-
-    public WidgetData stringData(String name, String data) {
-        newData(name, StringData::new, data);
-        return this;
-    }
-
-    public WidgetData stringData(String name) {
-        newEmptyData(name, StringData::new);
-        return this;
-    }
-
-    public WidgetData itemStackData(String name, ItemStack data) {
-        newData(name, ItemStackData::new, data);
-        return this;
-    }
-
-    public WidgetData itemStackData(String name) {
-        newEmptyData(name, ItemStackData::new);
-        return this;
-    }
-
-    private <D> void newData(String name, Supplier<IData<D>> supplier, D data) {
-        IData<D> newData = supplier.get();
-        newData.setData(data);
-        data(name, newData);
-    }
-
-    private void newEmptyData(String name, Supplier<IData<?>> supplier) {
-        data(name, supplier.get());
     }
 
     public int getIntData(String name) {
@@ -190,8 +119,8 @@ public class WidgetData
             NBTTagCompound dataNbt = new NBTTagCompound();
 
             dataNbt.setString("dataName", name);
-            dataNbt.setString("dataId", data.getUniqueId());
-            dataNbt.putTag("dataNbt", data.serializeNBT());
+            dataNbt.setString("dataId", data.registryId());
+            dataNbt.putTag("dataNbt", data.entry().serializeNBT());
 
             tagList.appendTag(dataNbt);
         });
@@ -207,9 +136,11 @@ public class WidgetData
 
         for(int i = 0; i < tagList.tagCount(); i++) {
             NBTTagCompound dataNbt = tagList.getCompoundTagAt(i);
-            IData<?> data = DataRegister.getDataById(dataNbt.getString("dataId"));
-            data.deserializeNBT((NBTTagCompound) dataNbt.getTag("dataNbt"));
-            data(dataNbt.getString("dataName"), data);
+            data(
+                dataNbt.getString("dataName"),
+                dataNbt.getString("dataId"),
+                (NBTTagCompound) dataNbt.getTag("dataNbt")
+            );
         }
     }
 
@@ -219,11 +150,11 @@ public class WidgetData
             .nextLine()
             .text("Data count: " + dataList.size()).nextLine();
 
-        dataList.forEach((s, data) ->
+        dataList.forEach((s, registry) ->
             stringBuilder
                 .text("Data name: " + s).nextLine()
-                .text("Data id: " + data.getUniqueId()).nextLine()
-                .text("Data: " + data.getData()).nextLine()
+                .text("Data id: " + registry.registryId()).nextLine()
+                .text("Data: " + registry.entry().getData()).nextLine()
                 .text("----------------------------------------------").nextLine()
         );
 

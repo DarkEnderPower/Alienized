@@ -3,6 +3,7 @@ package com.darkenderpower.alienized.widgetsTest;
 import com.darkenderpower.alienized.Alienized;
 import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
 import com.darkenderpower.alienized.foundation.ui.utils.Area;
+import com.darkenderpower.alienized.widgetsTest.widgetData.AllDataTypes;
 import com.darkenderpower.alienized.widgetsTest.widgetData.IntData;
 import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
 
@@ -18,10 +19,10 @@ public class TimedClient {
         UUID uuid = UUID.randomUUID();
 
         widgetRegistryEntry.widgetData()
-            .intData(Alienized.asName("x"), area.getX())
-            .intData(Alienized.asName("y"), area.getY())
-            .intData(Alienized.asName("width"), area.getWidth())
-            .intData(Alienized.asName("height"), area.getHeight());
+            .data(Alienized.asName("x"), AllDataTypes.IntData, area.getX())
+            .data(Alienized.asName("y"), AllDataTypes.IntData, area.getY())
+            .data(Alienized.asName("width"), AllDataTypes.IntData, area.getWidth())
+            .data(Alienized.asName("height"), AllDataTypes.IntData, area.getHeight());
 
         PacketHandler.INSTANCE.sendToServer(
             new NewWidgetPacket(uuid.toString(), Alienized.asName("widgetTest"), widgetRegistryEntry.widgetData()));

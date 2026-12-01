@@ -8,7 +8,7 @@ package com.darkenderpower.alienized;
 import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
 import com.darkenderpower.alienized.foundation.proxy.CommonProxy;
 import com.darkenderpower.alienized.widgetsTest.WidgetRegister;
-import com.darkenderpower.alienized.widgetsTest.widgetData.DataRegister;
+import com.darkenderpower.alienized.widgetsTest.widgetData.AllDataTypes;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -41,7 +41,6 @@ public class Alienized {
     public void preInit(FMLPreInitializationEvent event) {
         PacketHandler.init();
         WidgetRegister.init();
-        DataRegister.init();
         proxy.preInit(event);
     }
 

@@ -11,5 +11,4 @@ public interface IData<T> extends INBTSerializable<NBTTagCompound> {
 
     boolean compare(T other);
 
-    String getUniqueId();
 }

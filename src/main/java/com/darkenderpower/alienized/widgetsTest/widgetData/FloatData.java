@@ -1,15 +1,9 @@
 package com.darkenderpower.alienized.widgetsTest.widgetData;
 
-import com.darkenderpower.alienized.Alienized;
 import net.minecraft.nbt.NBTTagCompound;
 
 public class FloatData
     extends AbstractData<Float> {
-
-    @Override
-    public String getUniqueId() {
-        return Alienized.asName("floatData");
-    }
 
     @Override
     public NBTTagCompound serializeNBT() {

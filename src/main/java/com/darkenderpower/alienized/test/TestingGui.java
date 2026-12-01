@@ -27,13 +27,6 @@ public class TestingGui extends GuiScreen {
 
     private final SEM sem = new SEM();
 
-    WidgetData data = new WidgetData()
-        .intData("One", 1)
-        .intData("Two", 2)
-        .intData("Three", 3)
-        .stringData("Str", "Abobus")
-        .stringData("Str2", "2Abobus2");
-
     @Override
     public void initGui() {
         int windowWidth = mc.displayWidth;
