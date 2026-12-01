@@ -21,6 +21,8 @@ public class BothSideEvents {
         }
     }
 
+    // ================================= Items and blocks registers ================================= //
+
     @SubscribeEvent
     public static void onItemRegister(RegistryEvent.Register<Item> event) {
         for (Item item : AllItems.ITEMS) {
@@ -34,4 +36,5 @@ public class BothSideEvents {
             event.getRegistry().register(block);
         }
     }
+
 }

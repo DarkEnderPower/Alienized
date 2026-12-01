@@ -1,6 +1,6 @@
 package com.darkenderpower.alienized.foundation.network.packets;
 
-import com.darkenderpower.alienized.widgetsTest.*;
+import com.darkenderpower.alienized.foundation.network.packets.all_packets.*;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper;
 import net.minecraftforge.fml.relauncher.Side;

@@ -1,11 +1,16 @@
 package com.darkenderpower.alienized.widgetsTest;
 
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraftforge.common.util.INBTSerializable;
 
-public class BigItemStack {
+public class BigItemStack implements INBTSerializable<NBTTagCompound> {
 
-    private ItemStack stack;
+    private ItemStack stack = ItemStack.EMPTY;
     private int count;
+
+    public BigItemStack() {
+    }
 
     public BigItemStack(ItemStack stack, int count) {
         stack.setCount(1);
@@ -13,7 +18,6 @@ public class BigItemStack {
         this.count = count;
     }
 
-    //TODO DOCS
     public ItemStack getItemStack() {
         if(count == 0) {
             return ItemStack.EMPTY;
@@ -52,5 +56,23 @@ public class BigItemStack {
         if(count < 0) {
             count = 0;
         }
+    }
+
+    @Override
+    public NBTTagCompound serializeNBT() {
+        NBTTagCompound stackNbt = new NBTTagCompound();
+        stack.writeToNBT(stackNbt);
+
+        NBTTagCompound nbt = new NBTTagCompound();
+        nbt.setTag("itemStack", stackNbt);
+        nbt.setInteger("count", count);
+
+        return nbt;
+    }
+
+    @Override
+    public void deserializeNBT(NBTTagCompound nbt) {
+        stack = new ItemStack((NBTTagCompound) nbt.getTag("itemStack"));
+        count = nbt.getInteger("count");
     }
 }

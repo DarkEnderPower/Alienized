@@ -1,11 +1,12 @@
 package com.darkenderpower.alienized.widgetsTest;
 
 import com.darkenderpower.alienized.Alienized;
+import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetRegistry.WidgetRegister;
+import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetRegistry.WidgetRegistryEntry;
 import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
+import com.darkenderpower.alienized.foundation.network.packets.all_packets.NewWidgetPacket;
 import com.darkenderpower.alienized.foundation.ui.utils.Area;
-import com.darkenderpower.alienized.widgetsTest.widgetData.AllDataTypes;
-import com.darkenderpower.alienized.widgetsTest.widgetData.IntData;
-import com.darkenderpower.alienized.widgetsTest.widgetData.WidgetData;
+import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetData.AllDataTypes;
 
 import java.util.UUID;
 

@@ -13,9 +13,10 @@ import net.minecraftforge.fml.relauncher.Side;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
-//TODO make not static methods
 @Mod.EventBusSubscriber(Side.CLIENT)
 public class InputEvents {
+
+    // ================================= Mouse inputs ================================= //
 
     @SubscribeEvent
     public static void onGuiMouseInput(GuiScreenEvent.MouseInputEvent.Pre event) {
@@ -33,6 +34,8 @@ public class InputEvents {
 
         return false;
     }
+
+    // ================================= Keyboard inputs ================================= //
 
     @SubscribeEvent
     public static void onGuiKeyboardEvent(GuiScreenEvent.KeyboardInputEvent.Pre event) {

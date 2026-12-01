@@ -7,8 +7,7 @@ package com.darkenderpower.alienized;
 
 import com.darkenderpower.alienized.foundation.network.packets.PacketHandler;
 import com.darkenderpower.alienized.foundation.proxy.CommonProxy;
-import com.darkenderpower.alienized.widgetsTest.WidgetRegister;
-import com.darkenderpower.alienized.widgetsTest.widgetData.AllDataTypes;
+import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetRegistry.WidgetRegister;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;

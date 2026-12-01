@@ -17,14 +17,8 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
-
 @Mod.EventBusSubscriber(value = Side.CLIENT, modid = "@{MOD_ID}")
 public class ClientEvents {
-
-    @SubscribeEvent
-    public static void onDrawForegroundPost(GuiScreenEvent.DrawScreenEvent.Post event) {
-        Internal.overlayClient.render();
-    }
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
@@ -34,10 +28,19 @@ public class ClientEvents {
         Internal.overlayClient.update();
     }
 
+    // ================================= Gui related ================================= //
+
+    @SubscribeEvent
+    public static void onDrawForegroundPost(GuiScreenEvent.DrawScreenEvent.Post event) {
+        Internal.overlayClient.render();
+    }
+
     @SubscribeEvent
     public static void onItemTooltip(RenderTooltipEvent.Pre event) {
         event.setCanceled(Internal.overlayClient.isVisible());
     }
+
+    // ================================= Items and blocks visual registers ================================= //
 
     @SubscribeEvent
     public static void onModelRegister(ModelRegistryEvent event) {
@@ -49,6 +52,8 @@ public class ClientEvents {
             ModelLoader.setCustomModelResourceLocation(Item.getItemFromBlock(block), 0, new ModelResourceLocation(block.getRegistryName(), "inventory"));
         }
     }
+
+    // ================================= Widgets related ================================= //
 
     @SubscribeEvent
     public static void clientDisconnectFromServer(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
