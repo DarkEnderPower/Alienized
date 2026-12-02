@@ -1,4 +1,4 @@
-package com.darkenderpower.alienized.widgetsTest;
+package com.darkenderpower.alienized.test.widgetsTest;
 
 import com.darkenderpower.alienized.Alienized;
 import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetRegistry.WidgetRegister;

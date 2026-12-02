@@ -62,4 +62,9 @@ public abstract class WidgetBase <W extends WidgetBase<W>>
         this.uuid = uuid;
     }
 
+    public void onDelete() {
+
+    }
+    //TODO Sort methods
+
 }

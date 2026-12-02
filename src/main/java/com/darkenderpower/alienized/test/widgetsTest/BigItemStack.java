@@ -1,4 +1,4 @@
-package com.darkenderpower.alienized.widgetsTest;
+package com.darkenderpower.alienized.test.widgetsTest;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -12,6 +12,7 @@ public class BigItemStack implements INBTSerializable<NBTTagCompound> {
     public BigItemStack() {
     }
 
+    //todo Change to item?
     public BigItemStack(ItemStack stack, int count) {
         stack.setCount(1);
         this.stack = stack;

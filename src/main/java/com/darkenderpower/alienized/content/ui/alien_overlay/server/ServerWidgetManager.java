@@ -12,6 +12,7 @@ public class ServerWidgetManager {
 
     public final Map<EntityPlayerMP, ServerWidgetHandler> widgetHandlers = new HashMap<>();
 
+    //todo remove?
     public void update() {
         //widgetHandlers.forEach((_, handler) -> handler.update());
     }
