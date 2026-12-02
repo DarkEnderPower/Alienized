@@ -20,4 +20,5 @@ public class AllColors {
 
         return new Color(random.nextInt(), random.nextInt(), random.nextInt());
     }
+
 }

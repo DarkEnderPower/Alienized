@@ -13,7 +13,6 @@ public class SearchHistoryManager {
     private boolean strictSearch = false;
 
     //todo in real situation было бы прикольно визуально выделить
-    // в отфильтрованных словах текст фильра (ниже параметр - s)
     public List<String> getMatching(String s) {
         if(s.length() < startAt || history.isEmpty()) {
             return Collections.emptyList();
