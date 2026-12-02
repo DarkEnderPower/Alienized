@@ -9,7 +9,7 @@ import com.darkenderpower.alienized.foundation.ui.render.drawables.DrawableColor
 import com.darkenderpower.alienized.foundation.ui.sem.RenderPanel;
 import com.darkenderpower.alienized.foundation.ui.sem.SEM;
 import com.darkenderpower.alienized.foundation.ui.utils.ClickStage;
-import com.darkenderpower.alienized.widgetsTest.TimedClient;
+import com.darkenderpower.alienized.test.widgetsTest.TimedClient;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.util.text.Style;
 import net.minecraft.util.text.TextComponentString;

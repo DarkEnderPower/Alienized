@@ -22,7 +22,7 @@ public class KeyboardClickTestElement
     protected ClickStage clickStage = ClickStage.START;
     protected boolean following = false;
 
-    private BiPredicate<Integer, KeyboardClickTestElement> onClick;
+    //private BiPredicate<Integer, KeyboardClickTestElement> onClick;
 
     private final List<Pair<Integer, Runnable>> actions = new ArrayList<>();
 
@@ -84,8 +84,8 @@ public class KeyboardClickTestElement
     }
 
     //Just test. Dont need rn
-    private KeyboardClickTestElement onClickTesting(BiPredicate<Integer, KeyboardClickTestElement> onClick) {
-        this.onClick = onClick;
-        return getThis();
-    }
+//    private KeyboardClickTestElement onClickTesting(BiPredicate<Integer, KeyboardClickTestElement> onClick) {
+//        this.onClick = onClick;
+//        return getThis();
+//    }
 }
