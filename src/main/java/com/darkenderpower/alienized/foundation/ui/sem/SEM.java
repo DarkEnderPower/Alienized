@@ -1,6 +1,7 @@
 package com.darkenderpower.alienized.foundation.ui.sem;
 
 import com.darkenderpower.alienized.foundation.ui.elements.AbstractElement;
+import com.darkenderpower.alienized.foundation.ui.utils.ElementsUtils;
 import com.darkenderpower.alienized.foundation.ui.utils.GuiRender;
 import com.darkenderpower.alienized.foundation.utils.ClientUtils;
 import net.minecraft.client.Minecraft;
@@ -15,8 +16,7 @@ public class SEM {
 
     private final InputHandler inputHandler = new InputHandler();
 
-    private final List<RenderPanel> panels = new ArrayList<>();
-
+    private final List<AbstractElement<?>> elements = new ArrayList<>();
     private boolean normalScaling = true;
 
     public void render() {
@@ -27,28 +27,23 @@ public class SEM {
 
         int scale = mc.gameSettings.guiScale;
 
-        panels.forEach(p -> p.update(mouseX * scale, mouseY * scale));
+        elements.forEach(p -> p.update(mouseX * scale, mouseY * scale));
 
-        GuiRender.renderWithoutScale(() -> panels.forEach(AbstractElement::render));
 
+        GuiRender.renderWithoutScale(() -> elements.forEach(AbstractElement::render));
     }
 
-    public RenderPanel panel() {
-        RenderPanel panel = new RenderPanel(this);
-        panels.add(panel);
-        return panel;
-    }
-
-    public InputHandler getInputHandler() {
-        return inputHandler;
+    public SEM element(AbstractElement<?>...e) {
+        elements.addAll(List.of(e));
+        return this;
     }
 
     public void handleMouseInput() {
-        panels.forEach(RenderPanel::handleMouseInput);
+        inputHandler.handleMouseInput(ElementsUtils.getInteractable(elements));
     }
 
     public void handleKeyboardInput() {
-        panels.forEach(RenderPanel::handleKeyboardInput);
+        inputHandler.handleKeyboardInput(ElementsUtils.getInteractable(elements));
     }
 
     public void setNormalScaling(boolean normalScaling) {
@@ -56,6 +51,7 @@ public class SEM {
     }
 
     public void clearElements() {
-        panels.forEach(RenderPanel::clearElements);
+        elements.clear();
     }
+
 }
