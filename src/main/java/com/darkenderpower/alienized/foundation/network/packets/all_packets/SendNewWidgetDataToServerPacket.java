@@ -1,6 +1,6 @@
 package com.darkenderpower.alienized.foundation.network.packets.all_packets;
 
-import com.darkenderpower.alienized.Internal;
+import com.darkenderpower.alienized.InternalServer;
 import com.darkenderpower.alienized.foundation.network.packets.ServerPacketBase;
 import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetData.IData;
 import io.netty.buffer.ByteBuf;
@@ -40,7 +40,7 @@ public class SendNewWidgetDataToServerPacket
 
     @Override
     protected void handle(SendNewWidgetDataToServerPacket message, MessageContext ctx) {
-        Internal.overlayServer.newWidgetData(ctx.getServerHandler().player, message.uuid, message.dataName, message.dataNbt);
+        InternalServer.overlayServer.newWidgetData(ctx.getServerHandler().player, message.uuid, message.dataName, message.dataNbt);
     }
 
 }

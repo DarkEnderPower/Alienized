@@ -1,3 +1,4 @@
+
 package com.darkenderpower.alienized;
 
 import net.minecraft.creativetab.CreativeTabs;
@@ -16,4 +17,6 @@ public class AllCreativeTabs {
             return new ItemStack(Item.getItemFromBlock(Blocks.BEDROCK));
         }
     };
+
 }
+

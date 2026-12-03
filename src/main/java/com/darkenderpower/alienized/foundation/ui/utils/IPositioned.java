@@ -1,6 +1,5 @@
 package com.darkenderpower.alienized.foundation.ui.utils;
 
-
 public interface IPositioned<E> {
 
     Area getBounds();
@@ -70,4 +69,5 @@ public interface IPositioned<E> {
 
     @SuppressWarnings("unckecked")
     E getThis();
+
 }

@@ -1,6 +1,6 @@
 package com.darkenderpower.alienized.foundation.network.packets.all_packets;
 
-import com.darkenderpower.alienized.Internal;
+import com.darkenderpower.alienized.InternalClient;
 import com.darkenderpower.alienized.foundation.network.packets.ClientPacketBase;
 import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetData.IData;
 import io.netty.buffer.ByteBuf;
@@ -42,7 +42,7 @@ public class UpdateClientWidgetDataPacket
     @Override
     protected void handle(UpdateClientWidgetDataPacket message, MessageContext ctx) {
 
-        Internal.overlayClient.getWidgetByUuid(message.uuid)
+        InternalClient.overlayClient.getWidgetByUuid(message.uuid)
             .getWidgetData()
             .getData(message.dataName)
             .deserializeNBT(message.dataNbt);

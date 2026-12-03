@@ -52,4 +52,5 @@ public class Point {
         x += dx;
         y += dy;
     }
+
 }

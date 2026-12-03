@@ -1,7 +1,7 @@
 package com.darkenderpower.alienized.foundation.events;
 
 import com.darkenderpower.alienized.AllKeybinds;
-import com.darkenderpower.alienized.Internal;
+import com.darkenderpower.alienized.InternalClient;
 import com.darkenderpower.alienized.foundation.utils.ClientUtils;
 import com.darkenderpower.alienized.test.TestingGui;
 import net.minecraft.client.gui.GuiScreen;
@@ -28,7 +28,7 @@ public class InputEvents {
         int scroll = Mouse.getEventDWheel();
         boolean keyState = Mouse.getEventButtonState();
 
-        if(Internal.overlayClient.handleMouseInput()) {
+        if(InternalClient.overlayClient.handleMouseInput()) {
             return true;
         }
 
@@ -52,7 +52,7 @@ public class InputEvents {
             return true;
         } else if(handleAlienOverlay(guiScreen, keyCode, keyState)) {
             return true;
-        } else if(Internal.overlayClient.handleKeyboardInput()) {
+        } else if(InternalClient.overlayClient.handleKeyboardInput()) {
             return true;
         }
 
@@ -62,11 +62,12 @@ public class InputEvents {
     private static boolean handleAlienOverlay(GuiScreen guiScreen, int keyCode, boolean keyState) {
         if(AllKeybinds.alienOverlayKey.isActiveAndMatches(keyCode) && keyState) {
             if(guiScreen instanceof GuiContainer) {
-                Internal.overlayClient.toggleVisibility();
+                InternalClient.overlayClient.toggleVisibility();
                 return true;
             }
         }
 
         return false;
     }
+
 }

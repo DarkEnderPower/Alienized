@@ -19,4 +19,5 @@ public class CommonProxy {
     @Mod.EventHandler
     public void postInit(FMLPostInitializationEvent event) {
     }
+
 }

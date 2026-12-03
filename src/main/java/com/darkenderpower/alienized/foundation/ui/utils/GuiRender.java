@@ -61,6 +61,7 @@ public class GuiRender {
      * Draw border Around given area
      */
     public static void drawBorder(Area area, int thickness, int z, Color c) {
+
         //top
         drawRect(area.getX() - thickness, area.getY() - thickness, area.getWidth() + thickness * 2, thickness, z, c);
         //left
@@ -98,4 +99,6 @@ public class GuiRender {
         bufferBuilder.pos(x + w, y, z).endVertex();
         bufferBuilder.pos(x, y, z).endVertex();
     }
+
 }
+

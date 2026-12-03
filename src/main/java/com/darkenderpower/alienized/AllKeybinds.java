@@ -9,7 +9,7 @@ public class AllKeybinds {
     public static KeyBinding alienOverlayKey;
 
     public static void init() {
-        alienOverlayKey = keyBinding("Toggle Overlay Visibility", Keyboard.KEY_SPACE);
+        alienOverlayKey = keyBinding("Show/hide overlay", Keyboard.KEY_SPACE);
     }
 
     private static KeyBinding keyBinding(String description, int key) {
@@ -17,4 +17,5 @@ public class AllKeybinds {
         ClientRegistry.registerKeyBinding(keyBinding);
         return keyBinding;
     }
+
 }

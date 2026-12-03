@@ -1,6 +1,6 @@
 package com.darkenderpower.alienized.foundation.registry.blocks;
 
-import com.darkenderpower.alienized.AllCreativeTabs;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -21,7 +21,7 @@ public class BlockBuilder <B extends AlienizedBlock> {
     private int lightValue;
     private SoundType soundType = SoundType.STONE;
     private boolean registerItem = false;
-    private CreativeTabs creativeTab = AllCreativeTabs.ALIENIZED_TAB;
+    private CreativeTabs creativeTab;
 
     public BlockBuilder(ResourceLocation rc, Function<BlockProperties, B> block) {
         this.rc = rc;
@@ -81,4 +81,5 @@ public class BlockBuilder <B extends AlienizedBlock> {
 
         return block.apply(properties);
     }
+
 }

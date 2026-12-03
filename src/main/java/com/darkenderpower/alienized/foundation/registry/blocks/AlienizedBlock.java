@@ -18,11 +18,15 @@ public class AlienizedBlock
         setResistance(properties.resistance());
         setLightLevel(properties.lightValue());
         setSoundType(properties.soundType());
-        setCreativeTab(properties.creativeTab());
+
+        if(properties.creativeTab() != null) {
+            setCreativeTab(properties.creativeTab());
+        }
 
         if(properties.registerItem()) {
             AllBlocks.BLOCKS.add(this);
         }
+
         AllItems.ITEMS.add(new ItemBlock(this).setRegistryName(properties.rc()));
     }
 

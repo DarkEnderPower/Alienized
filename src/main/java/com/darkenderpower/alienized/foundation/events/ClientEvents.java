@@ -2,7 +2,7 @@ package com.darkenderpower.alienized.foundation.events;
 
 import com.darkenderpower.alienized.AllBlocks;
 import com.darkenderpower.alienized.AllItems;
-import com.darkenderpower.alienized.Internal;
+import com.darkenderpower.alienized.InternalClient;
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
@@ -25,19 +25,19 @@ public class ClientEvents {
         if (event.phase == TickEvent.Phase.START) return;
         if(Minecraft.getMinecraft().world == null) return;
 
-        Internal.overlayClient.update();
+        InternalClient.overlayClient.update();
     }
 
     // ================================= Gui related ================================= //
 
     @SubscribeEvent
     public static void onDrawForegroundPost(GuiScreenEvent.DrawScreenEvent.Post event) {
-        Internal.overlayClient.render();
+        InternalClient.overlayClient.render();
     }
 
     @SubscribeEvent
     public static void onItemTooltip(RenderTooltipEvent.Pre event) {
-        event.setCanceled(Internal.overlayClient.isVisible());
+        event.setCanceled(InternalClient.overlayClient.isVisible());
     }
 
     // ================================= Items and blocks visual registers ================================= //
@@ -57,7 +57,7 @@ public class ClientEvents {
 
     @SubscribeEvent
     public static void clientDisconnectFromServer(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
-        Internal.overlayClient.clearWidgets();
+        InternalClient.overlayClient.clearWidgets();
     }
 
 }

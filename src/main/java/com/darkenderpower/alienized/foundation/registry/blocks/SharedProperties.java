@@ -30,4 +30,5 @@ public class SharedProperties {
             .resistance(10.0F)
             .soundType(SoundType.METAL);
     }
+
 }

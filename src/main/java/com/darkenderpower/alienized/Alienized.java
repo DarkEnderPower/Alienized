@@ -50,7 +50,7 @@ public class Alienized {
 
     @Mod.EventHandler
     public void onServerStarted(FMLServerStartedEvent event) {
-        Internal.initCommon();
+        InternalServer.init();
     }
 
     public static ResourceLocation asLocation(String name) {

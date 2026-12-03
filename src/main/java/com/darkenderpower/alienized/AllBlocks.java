@@ -23,4 +23,5 @@ public class AllBlocks {
     private static <B extends AlienizedBlock> BlockBuilder<B> block(String name, Function<BlockProperties, B> block) {
         return new BlockBuilder<>(Alienized.asLocation("block_" + name), block);
     }
+
 }

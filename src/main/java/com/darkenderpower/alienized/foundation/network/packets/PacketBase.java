@@ -7,7 +7,6 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 
-
 public abstract class PacketBase <P extends PacketBase<P>>
         implements IMessage, IMessageHandler<P, IMessage> {
 

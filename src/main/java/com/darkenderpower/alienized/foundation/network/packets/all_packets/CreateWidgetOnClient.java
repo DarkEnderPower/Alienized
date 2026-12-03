@@ -1,6 +1,6 @@
 package com.darkenderpower.alienized.foundation.network.packets.all_packets;
 
-import com.darkenderpower.alienized.Internal;
+import com.darkenderpower.alienized.InternalClient;
 import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.WidgetBase;
 import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetRegistry.WidgetRegister;
 import com.darkenderpower.alienized.foundation.network.packets.ClientPacketBase;
@@ -47,7 +47,7 @@ public class CreateWidgetOnClient
         WidgetBase<?> widget = WidgetRegister.getById(message.registryId).widget().get();
         widget.setUuid(message.uuid);
         widget.setWidgetData(message.widgetData);
-        Internal.overlayClient.addWidget(widget);
+        InternalClient.overlayClient.addWidget(widget);
 
     }
 

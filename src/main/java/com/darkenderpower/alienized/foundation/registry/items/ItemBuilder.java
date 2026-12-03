@@ -1,6 +1,5 @@
 package com.darkenderpower.alienized.foundation.registry.items;
 
-import com.darkenderpower.alienized.AllCreativeTabs;
 import com.darkenderpower.alienized.AllItems;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
@@ -38,15 +37,16 @@ public class ItemBuilder {
     public Item register() {
         item.setRegistryName(rc);
         item.setTranslationKey(rc.toString());
-
-        item.setCreativeTab(creativeTab);
         item.setMaxStackSize(maxStackSize);
         item.setMaxDamage(maxDamage);
 
         if(creativeTab != null) {
-            AllItems.ITEMS.add(item);
+            item.setCreativeTab(creativeTab);
         }
+
+        AllItems.ITEMS.add(item);
 
         return item;
     }
+
 }

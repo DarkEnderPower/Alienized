@@ -1,6 +1,6 @@
 package com.darkenderpower.alienized.foundation.network.packets.all_packets;
 
-import com.darkenderpower.alienized.Internal;
+import com.darkenderpower.alienized.InternalClient;
 import com.darkenderpower.alienized.foundation.network.packets.ClientPacketBase;
 import io.netty.buffer.ByteBuf;
 import net.minecraftforge.fml.common.network.ByteBufUtils;
@@ -31,7 +31,7 @@ public class RemoveWidgetOnClient
 
     @Override
     protected void handle(RemoveWidgetOnClient message, MessageContext ctx) {
-        Internal.overlayClient.removeWidget(message.uuid);
+        InternalClient.overlayClient.removeWidget(message.uuid);
     }
 
 }

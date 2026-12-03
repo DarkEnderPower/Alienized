@@ -7,17 +7,15 @@ import net.minecraft.nbt.NBTTagCompound;
 import java.util.HashMap;
 import java.util.Map;
 
-
 public class ServerWidgetManager {
 
     public final Map<EntityPlayerMP, ServerWidgetHandler> widgetHandlers = new HashMap<>();
 
-    //todo remove?
     public void update() {
-        //widgetHandlers.forEach((_, handler) -> handler.update());
+        widgetHandlers.forEach((_, handler) -> handler.update());
     }
 
-    public void newHandler(EntityPlayerMP player) {
+    public void createHandler(EntityPlayerMP player) {
         if(widgetHandlers.containsKey(player)) return;
 
         widgetHandlers.put(player, new ServerWidgetHandler(player));
@@ -27,7 +25,7 @@ public class ServerWidgetManager {
         widgetHandlers.remove(player);
     }
 
-    public NBTTagCompound saveToDiskForAPlayer(EntityPlayerMP player) {
+    public NBTTagCompound saveWidgetsToDiskForAPlayer(EntityPlayerMP player) {
         return widgetHandlers.get(player).saveToDisk();
     }
 
@@ -35,12 +33,12 @@ public class ServerWidgetManager {
         widgetHandlers.get(player).loadFromDisk(nbt);
     }
 
-    public void addWidget(EntityPlayerMP player, String uuid, String registryId, WidgetData data) {
-        widgetHandlers.get(player).addWidget(uuid, registryId, data);
+    public void createWidget(EntityPlayerMP player, String uuid, String registryId, WidgetData data) {
+        widgetHandlers.get(player).createWidget(uuid, registryId, data);
     }
 
     public void removeWidget(EntityPlayerMP player, String uuid) {
-        widgetHandlers.get(player).removeServerWidget(uuid);
+        widgetHandlers.get(player).removeWidget(uuid);
     }
 
     public void sendWidgetsToClient(EntityPlayerMP player) {

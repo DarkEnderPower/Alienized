@@ -22,6 +22,11 @@ public class ServerWidgetEntry {
         lastData = data;
     }
 
+    public void update() {
+
+    }
+
+    @SuppressWarnings("unchecked")
     public <T> void detectAndSendChangesForData(String dataName) {
         IData<T> d = (IData<T>) lastData.getData(dataName);
         IData<T> d1 = (IData<T>) data.getData(dataName);
@@ -33,10 +38,6 @@ public class ServerWidgetEntry {
                 d.setData(d1.getData());
             }
         }
-    }
-
-    public ServerWidgetHandler getHandler() {
-        return handler;
     }
 
     public String getUuid() {

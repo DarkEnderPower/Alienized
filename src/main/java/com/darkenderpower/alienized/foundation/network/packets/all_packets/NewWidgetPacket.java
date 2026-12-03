@@ -1,6 +1,6 @@
 package com.darkenderpower.alienized.foundation.network.packets.all_packets;
 
-import com.darkenderpower.alienized.Internal;
+import com.darkenderpower.alienized.InternalServer;
 import com.darkenderpower.alienized.foundation.network.packets.ServerPacketBase;
 import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetData.WidgetData;
 import io.netty.buffer.ByteBuf;
@@ -30,6 +30,7 @@ public class NewWidgetPacket
         ByteBufUtils.writeTag(buf, widgetData.serializeNBT());
     }
 
+    @SuppressWarnings("ConstantConditions")
     @Override
     public void fromBytes(ByteBuf buf) {
         uuid = ByteBufUtils.readUTF8String(buf);
@@ -40,7 +41,7 @@ public class NewWidgetPacket
 
     @Override
     protected void handle(NewWidgetPacket message, MessageContext ctx) {
-        //System.out.println(message.widgetData);
-        Internal.overlayServer.addWidget(ctx.getServerHandler().player, message.uuid, message.registryId, message.widgetData);
+        InternalServer.overlayServer.createWidget(ctx.getServerHandler().player, message.uuid, message.registryId, message.widgetData);
     }
+
 }

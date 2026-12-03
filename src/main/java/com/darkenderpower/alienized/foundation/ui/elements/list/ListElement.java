@@ -16,7 +16,6 @@ public class ListElement
     extends AbstractElement<ListElement>
     implements IInteractable, IParent {
 
-    //TODO THIS
     private final boolean vertical;
     private final List<ListEntry> entries = new ArrayList<>();
     private final ScrollValue scrollValue = new ScrollValue();
@@ -166,4 +165,5 @@ public class ListElement
     public void setListSlider(@Nullable ListSlider listSlider) {
         this.listSlider = listSlider;
     }
+
 }

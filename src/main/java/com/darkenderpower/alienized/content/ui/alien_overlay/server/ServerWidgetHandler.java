@@ -11,7 +11,6 @@ import net.minecraft.nbt.NBTTagList;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class ServerWidgetHandler {
 
     private final EntityPlayerMP player;
@@ -19,6 +18,10 @@ public class ServerWidgetHandler {
 
     public ServerWidgetHandler(EntityPlayerMP player) {
         this.player = player;
+    }
+
+    public void update() {
+        widgets.forEach(ServerWidgetEntry::update);
     }
 
     public NBTTagCompound saveToDisk() {
@@ -63,7 +66,8 @@ public class ServerWidgetHandler {
         }
     }
 
-    public void addWidget(String uuid, String registryId, WidgetData data) {
+    //TODO CHANGE
+    public void createWidget(String uuid, String registryId, WidgetData data) {
         widgets.add(new ServerWidgetEntry(this, uuid, registryId, data));
 
         PacketHandler.INSTANCE.sendTo(new CreateWidgetOnClient(uuid, registryId, data), player);
@@ -79,7 +83,7 @@ public class ServerWidgetHandler {
         return null;
     }
 
-    public void removeServerWidget(String uuid) {
+    public void removeWidget(String uuid) {
         if(widgets.isEmpty()) return;
 
         int index = -1;
@@ -114,4 +118,5 @@ public class ServerWidgetHandler {
     public EntityPlayerMP getPlayer() {
         return player;
     }
+
 }
