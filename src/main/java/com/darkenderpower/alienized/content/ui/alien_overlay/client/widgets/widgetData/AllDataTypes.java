@@ -2,6 +2,7 @@ package com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.wid
 
 import com.darkenderpower.alienized.Alienized;
 import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetData.allData.*;
+import com.darkenderpower.alienized.foundation.utils.Registry;
 import net.minecraft.item.ItemStack;
 
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ public class AllDataTypes {
     public static final DataRegistryEntry<Double> DoubleData = registerData(Alienized.asName("doubleData"), com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetData.allData.DoubleData::new);
     public static final DataRegistryEntry<Float> FloatData = registerData(Alienized.asName("floatData"), com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetData.allData.FloatData::new);
     public static final DataRegistryEntry<Long> LongData = registerData(Alienized.asName("longData"), LongData::new);
+    public static final DataRegistryEntry<List<Registry<IData<?>>>> ListData = registerData(Alienized.asName("listData"), ListData::new);
 
     public static DataRegistryEntry<?> getEntryById(String registryId) {
         for(DataRegistryEntry<?> entry : dataTypes) {

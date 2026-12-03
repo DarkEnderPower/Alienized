@@ -24,6 +24,7 @@ public class WidgetRegister {
             new WidgetData()
                 .data("aboba", AllDataTypes.StringData, "ABBA")
                 .data("aboba2", AllDataTypes.IntData, 34512)
+                //.data("aboba3", AllDataTypes.ListData, List.of())
         );
     }
 

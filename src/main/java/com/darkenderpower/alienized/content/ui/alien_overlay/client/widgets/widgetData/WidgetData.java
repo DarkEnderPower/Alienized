@@ -31,6 +31,8 @@ public class WidgetData
         return this;
     }
 
+
+
     @SuppressWarnings("ConstantConditions")
     public WidgetData data(String name, String registryId, NBTTagCompound nbt) {
         IData<?> data = AllDataTypes.getDataById(registryId);
@@ -107,6 +109,16 @@ public class WidgetData
             return ItemStack.EMPTY;
         } else {
             return (ItemStack) data.getData();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    public List<IData<?>> getListData(String name) {
+        IData<?> data = getData(name);
+        if(data == null) {
+            return null;
+        } else {
+            return (List<IData<?>>) data.getData();
         }
     }
 
