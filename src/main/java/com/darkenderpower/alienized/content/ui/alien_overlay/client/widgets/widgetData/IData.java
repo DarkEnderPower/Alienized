@@ -2,10 +2,11 @@ package com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.wid
 
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.INBTSerializable;
+import org.jetbrains.annotations.NotNull;
 
 public interface IData<T> extends INBTSerializable<NBTTagCompound> {
 
-    void setData(T data);
+    void setData(@NotNull T data);
 
     T getData();
 

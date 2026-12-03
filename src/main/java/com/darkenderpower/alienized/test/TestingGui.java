@@ -6,7 +6,6 @@ import com.darkenderpower.alienized.foundation.ui.elements.buttons.StateButton;
 import com.darkenderpower.alienized.foundation.ui.elements.list.ListElement;
 import com.darkenderpower.alienized.foundation.ui.elements.list.ListSlider;
 import com.darkenderpower.alienized.foundation.ui.render.drawables.DrawableColor;
-import com.darkenderpower.alienized.foundation.ui.sem.RenderPanel;
 import com.darkenderpower.alienized.foundation.ui.sem.SEM;
 import com.darkenderpower.alienized.foundation.ui.utils.ClickStage;
 import com.darkenderpower.alienized.test.widgetsTest.TimedClient;
@@ -28,16 +27,15 @@ public class TestingGui extends GuiScreen {
         int windowHeight = mc.displayHeight;
 
         sem.clearElements();
-        RenderPanel panel = sem.panel();
 
-        panel.element(new SimpleButton()
+        sem.element(new SimpleButton()
             .drawable(new DrawableColor(Color.BLACK))
                 .onClick(() -> System.out.println("da"))
             .clickStage(ClickStage.START)
             .bounds(500, 100, 60, 60)
         );
 
-        panel.element(new KeyboardClickTestElement()
+        sem.element(new KeyboardClickTestElement()
 //            .onClick(Keyboard.KEY_F, () -> System.out.println("KEY_F"))
 //            .onClick(Keyboard.KEY_G, () -> System.out.println("KEY_G"))
 //            .onClick(Keyboard.KEY_Q, () -> System.out.println("KEY_Q"))
@@ -45,7 +43,7 @@ public class TestingGui extends GuiScreen {
             .clickStage(ClickStage.BOTH)
             .bounds(600, 100, 60, 60));
 
-        panel.element(new StateButton()
+        sem.element(new StateButton()
             .inactiveDrawable(new DrawableColor(Color.BLACK))
             .state(new StateButton.State(new DrawableColor(Color.CYAN), () -> {}))
             .state(new StateButton.State(new DrawableColor(Color.RED), () -> {}))
@@ -68,16 +66,16 @@ public class TestingGui extends GuiScreen {
         listElement.entry(new SimpleButton().drawable(new DrawableColor(Color.YELLOW)), 5, 50);
         listElement.entry(new SimpleButton().drawable(new DrawableColor(Color.WHITE)), 5, 50);
 
-        panel.element(listElement);
+        sem.element(listElement);
 
         ListSlider listSlider = new ListSlider(true, 50, listElement)
             .bounds(350, 100, 10, 400);
 
 
-        panel.element(listSlider);
+        sem.element(listSlider);
 
 
-        panel.element(new SimpleButton()
+        sem.element(new SimpleButton()
             .drawable(new DrawableColor(Color.CYAN))
             .onClick(TimedClient::testNewWidget)
             .bounds(300, 50, 40, 40));

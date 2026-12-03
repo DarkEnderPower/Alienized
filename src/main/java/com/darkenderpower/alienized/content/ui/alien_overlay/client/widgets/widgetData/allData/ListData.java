@@ -13,6 +13,11 @@ import java.util.List;
 public class ListData extends AbstractData<List<Registry<IData<?>>>> {
 
     @Override
+    public List<Registry<IData<?>>> getData() {
+        return List.copyOf(data);
+    }
+
+    @Override
     public NBTTagCompound serializeNBT() {
         NBTTagCompound nbt = new NBTTagCompound();
         NBTTagList tagList = new NBTTagList();

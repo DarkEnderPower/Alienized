@@ -3,12 +3,13 @@ package com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.wid
 import com.darkenderpower.alienized.content.ui.alien_overlay.client.widgets.widgetData.AbstractData;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import org.jspecify.annotations.NonNull;
 
 public class ItemStackData
     extends AbstractData<ItemStack> {
 
     @Override
-    public void setData(ItemStack stack) {
+    public void setData(@NonNull ItemStack stack) {
         data = stack.copy();
     }
 
