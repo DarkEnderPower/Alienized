@@ -1,7 +1,6 @@
 package com.darkenderpower.alienized.foundation.events;
 
 import com.darkenderpower.alienized.Alienized;
-import com.darkenderpower.alienized.InternalClient;
 import com.darkenderpower.alienized.InternalServer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.nbt.CompressedStreamTools;
@@ -17,7 +16,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 @Mod.EventBusSubscriber
-public class CommonEvents {
+public class ServerEvents {
 
     @SubscribeEvent
     public static void serverTick(TickEvent.ServerTickEvent event) {
